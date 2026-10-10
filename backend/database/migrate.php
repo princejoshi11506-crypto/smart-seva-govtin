@@ -478,11 +478,13 @@ function runMigrations(PDO $pdo): void {
     // Initialize Protected Document Vault Directory
     $docVaultDir = __DIR__ . '/../storage/documents';
     if (!is_dir($docVaultDir)) {
-        mkdir($docVaultDir, 0755, true);
+        @mkdir($docVaultDir, 0755, true);
     }
-    // Protect direct web access to uploaded documents
-    file_put_contents($docVaultDir . '/.htaccess', "Deny from all\nOptions -Indexes\n");
-    if (!file_exists($docVaultDir . '/index.html')) {
-        file_put_contents($docVaultDir . '/index.html', '<!DOCTYPE html><html><head><title>Access Forbidden</title></head><body><h1>403 Forbidden</h1></body></html>');
+    // Protect direct web access to uploaded documents if directory is writable
+    if (is_dir($docVaultDir) && is_writable($docVaultDir)) {
+        @file_put_contents($docVaultDir . '/.htaccess', "Deny from all\nOptions -Indexes\n");
+        if (!file_exists($docVaultDir . '/index.html')) {
+            @file_put_contents($docVaultDir . '/index.html', '<!DOCTYPE html><html><head><title>Access Forbidden</title></head><body><h1>403 Forbidden</h1></body></html>');
+        }
     }
 }

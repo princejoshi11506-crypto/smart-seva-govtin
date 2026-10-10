@@ -9,7 +9,21 @@ class Database {
 
     public static function getConnection(): PDO {
         if (self::$instance === null) {
-            $dbPath = __DIR__ . '/../database/smart_seva.db';
+            $baseDbPath = __DIR__ . '/../database/smart_seva.db';
+            $isServerless = getenv('VERCEL') || !empty($_ENV['VERCEL']) || strpos(__DIR__, '/var/task') !== false;
+
+            // In serverless environments (e.g. Vercel), root filesystem is read-only.
+            // Copy seed database to /tmp so SQLite can open, write, and create WAL logs.
+            if ($isServerless) {
+                $tmpDbPath = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'smart_seva.db';
+                if (!file_exists($tmpDbPath) && file_exists($baseDbPath)) {
+                    @copy($baseDbPath, $tmpDbPath);
+                }
+                $dbPath = file_exists($tmpDbPath) ? $tmpDbPath : $baseDbPath;
+            } else {
+                $dbPath = $baseDbPath;
+            }
+
             $isNew = !file_exists($dbPath);
 
             try {
@@ -18,10 +32,14 @@ class Database {
                 self::$instance->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
                 
                 // Optimize SQLite for high concurrency in kiosk/counter environments
-                self::$instance->exec("PRAGMA journal_mode = WAL;");
-                self::$instance->exec("PRAGMA synchronous = NORMAL;");
-                self::$instance->exec("PRAGMA foreign_keys = ON;");
-                self::$instance->exec("PRAGMA secure_delete = ON;");
+                try {
+                    self::$instance->exec("PRAGMA journal_mode = WAL;");
+                } catch (\Throwable $walEx) {
+                    @self::$instance->exec("PRAGMA journal_mode = DELETE;");
+                }
+                @self::$instance->exec("PRAGMA synchronous = NORMAL;");
+                @self::$instance->exec("PRAGMA foreign_keys = ON;");
+                @self::$instance->exec("PRAGMA secure_delete = ON;");
 
                 if ($isNew) {
                     require_once __DIR__ . '/../database/init_sqlite.php';

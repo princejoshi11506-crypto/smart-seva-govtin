@@ -65,6 +65,10 @@ function ensureSecureSession(): void {
             || (!empty($_SERVER['SERVER_PORT']) && (int)$_SERVER['SERVER_PORT'] === 443);
 
         if (!headers_sent()) {
+            $sessPath = session_save_path() ?: sys_get_temp_dir();
+            if (!is_dir($sessPath) || !is_writable($sessPath)) {
+                @session_save_path(sys_get_temp_dir());
+            }
             @ini_set('session.cookie_httponly', '1');
             @ini_set('session.use_only_cookies', '1');
             @ini_set('session.use_trans_sid', '0');

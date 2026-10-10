@@ -48,14 +48,21 @@ class DocumentConfig {
 
     public static function getStorageDirectory(): string {
         $dir = realpath(__DIR__ . '/../storage/documents');
-        if ($dir && is_dir($dir)) {
+        if ($dir && is_dir($dir) && is_writable($dir)) {
             return $dir;
         }
         $fallback = __DIR__ . '/../storage/documents';
         if (!is_dir($fallback)) {
             @mkdir($fallback, 0755, true);
         }
-        return $fallback;
+        if (is_dir($fallback) && is_writable($fallback)) {
+            return $fallback;
+        }
+        $tmpDir = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'smart_seva_documents';
+        if (!is_dir($tmpDir)) {
+            @mkdir($tmpDir, 0777, true);
+        }
+        return $tmpDir;
     }
 
     /**

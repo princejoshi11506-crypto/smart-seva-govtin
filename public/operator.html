@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>અધિકારી પોર્ટલ | તાલુકા સેવા સદન (ચકાસણી પેનલ)</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col font-sans">
+
+  <!-- Top Tricolor Ribbon -->
+  <div class="gov-topbar"></div>
+
+  <!-- Header -->
+  <header class="bg-slate-900 text-white shadow-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-amber-500 text-slate-950 font-bold rounded-lg flex items-center justify-center text-xl shadow">
+          🏛️
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-black text-white" data-i18n="opTitle">
+            તાલુકા સેવા સદન - અધિકારી ચકાસણી પોર્ટલ
+          </h1>
+          <div class="text-xs text-slate-400 flex items-center gap-2">
+            <span id="operatorTalukaBadge">તાલુકા સેવા સદન</span> • 
+            <span id="operatorCounterBadge" class="text-amber-400 font-semibold">કાઉન્ટર ૧</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Profile Controls -->
+      <div id="authHeaderSection" class="hidden flex items-center gap-3">
+        <div class="text-right hidden sm:block">
+          <div id="operatorNameBadge" class="text-sm font-bold text-white">અધિકારી</div>
+          <div id="operatorRoleBadge" class="text-xs text-emerald-400 font-semibold">ઓપરેટર</div>
+        </div>
+        <button onclick="toggleLanguage()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-lg border border-slate-700">
+          🌐 <span id="btnLangToggle">English</span>
+        </button>
+        <button onclick="handleLogout()" class="px-3 py-1.5 bg-red-800 hover:bg-red-700 text-white text-xs font-bold rounded-lg transition-colors">
+          લૉગઆઉટ
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Secondary Navigation -->
+  <div class="bg-white border-b border-slate-200 px-4 py-2.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between text-xs font-bold text-slate-600">
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="text-blue-700 hover:underline flex items-center gap-1">
+          <span>← નાગરિક કિઓસ્ક પર જાઓ</span>
+        </a>
+        <a href="track.html" class="hover:text-blue-700 flex items-center gap-1">
+          <span>🔍 અરજી ટ્રેકિંગ પોર્ટલ</span>
+        </a>
+      </div>
+      <div class="text-slate-500">
+        આજની તારીખ: <span class="font-bold text-slate-800" id="todayDateStr"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN OPERATOR CONTENT -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Service Module Switcher Tabs -->
+    <div class="bg-white rounded-2xl p-2 border border-slate-200 shadow-sm flex flex-wrap gap-2">
+      <button type="button" id="tabBtnKiosk" onclick="switchOperatorModule('kiosk')" 
+              class="flex-1 py-3 px-5 rounded-xl font-black text-sm flex items-center justify-center gap-2 transition-all bg-blue-900 text-white shadow-md">
+        <span>🏛️</span>
+        <span>સામાન્ય સેવાઓ કતાર (General Kiosk Queue)</span>
+      </button>
+      <button type="button" id="tabBtnAyushman" onclick="switchOperatorModule('ayushman')" 
+              class="flex-1 py-3 px-5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+        <span>🏥</span>
+        <span>આયુષ્માન ભારત સહાયતા કતાર (PM-JAY Queue)</span>
+        <span id="badgeAyuPending" class="bg-emerald-600 text-white text-xs font-black px-2 py-0.5 rounded-full">0</span>
+      </button>
+    </div>
+
+    <!-- GENERAL KIOSK QUEUE SECTION -->
+    <div id="sectionKioskQueue" class="space-y-6">
+    <!-- KPI Metric Cards -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="bg-white p-5 rounded-2xl border-2 border-amber-200 shadow-sm flex items-center justify-between">
+        <div>
+          <div class="text-xs uppercase font-bold text-slate-500">પેન્ડિંગ કતાર (Pending Queue)</div>
+          <div id="statPendingCount" class="text-3xl font-black text-amber-700 mt-1">0</div>
+        </div>
+        <div class="w-12 h-12 bg-amber-50 rounded-xl flex items-center justify-center text-2xl">⏳</div>
+      </div>
+
+      <div class="bg-white p-5 rounded-2xl border-2 border-emerald-200 shadow-sm flex items-center justify-between">
+        <div>
+          <div class="text-xs uppercase font-bold text-slate-500">આજે મંજૂર (Approved Today)</div>
+          <div id="statTodayApproved" class="text-3xl font-black text-emerald-700 mt-1">0</div>
+        </div>
+        <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center text-2xl">✓</div>
+      </div>
+
+      <div class="bg-white p-5 rounded-2xl border-2 border-red-200 shadow-sm flex items-center justify-between">
+        <div>
+          <div class="text-xs uppercase font-bold text-slate-500">આજે નામંજૂર (Rejected Today)</div>
+          <div id="statTodayRejected" class="text-3xl font-black text-red-700 mt-1">0</div>
+        </div>
+        <div class="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center text-2xl">✖</div>
+      </div>
+
+      <div class="bg-white p-5 rounded-2xl border-2 border-blue-200 shadow-sm flex items-center justify-between">
+        <div>
+          <div class="text-xs uppercase font-bold text-slate-500">કુલ નોંધાયેલી (Total All Time)</div>
+          <div id="statGrandTotal" class="text-3xl font-black text-blue-900 mt-1">0</div>
+        </div>
+        <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-2xl">📊</div>
+      </div>
+    </div>
+
+    <!-- Live Request Queue Table Card -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <!-- Queue Filter Header -->
+      <div class="p-5 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-black text-slate-900" data-i18n="opQueueTitle">
+            નાગરિક અરજીઓની લાઈવ કતાર (Live Queue)
+          </h2>
+          <p class="text-xs text-slate-500">નવી અરજીઓ સમયાનુસાર સોર્ટ થયેલી છે</p>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Status Toggle Tabs -->
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 text-xs font-bold">
+            <label class="cursor-pointer">
+              <input type="radio" name="queueStatus" value="pending" checked onchange="loadQueue()" class="hidden peer">
+              <span class="px-3 py-1.5 rounded-lg block peer-checked:bg-white peer-checked:text-blue-900 peer-checked:shadow-sm">પેન્ડિંગ</span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="queueStatus" value="approved" onchange="loadQueue()" class="hidden peer">
+              <span class="px-3 py-1.5 rounded-lg block peer-checked:bg-white peer-checked:text-emerald-800 peer-checked:shadow-sm">મંજૂર થયેલી</span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="queueStatus" value="rejected" onchange="loadQueue()" class="hidden peer">
+              <span class="px-3 py-1.5 rounded-lg block peer-checked:bg-white peer-checked:text-red-800 peer-checked:shadow-sm">નામંજૂર</span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="queueStatus" value="all" onchange="loadQueue()" class="hidden peer">
+              <span class="px-3 py-1.5 rounded-lg block peer-checked:bg-white peer-checked:text-slate-900 peer-checked:shadow-sm">બધી અરજીઓ</span>
+            </label>
+          </div>
+
+          <!-- Search Box -->
+          <div class="relative">
+            <input type="text" id="queueSearchInput" placeholder="URN અથવા નામ શોધો..." oninput="loadQueue()"
+                   class="pl-8 pr-4 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:border-blue-600">
+            <span class="absolute left-2.5 top-2.5 text-slate-400 text-xs">🔍</span>
+          </div>
+
+          <!-- Refresh Button -->
+          <button onclick="loadQueue()" class="p-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-sm font-bold border border-slate-300" title="રીફ્રેશ">
+            🔄
+          </button>
+        </div>
+      </div>
+
+      <!-- Queue Table -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-50 text-slate-600 text-xs uppercase font-bold border-b border-slate-200">
+            <tr>
+              <th class="px-4 py-3">ક્રમ</th>
+              <th class="px-4 py-3" data-i18n="colUrn">URN / ટોકન</th>
+              <th class="px-4 py-3" data-i18n="colCitizen">નાગરિકનું નામ & મોબાઈલ</th>
+              <th class="px-4 py-3" data-i18n="colService">સેવા</th>
+              <th class="px-4 py-3" data-i18n="colDocs">દસ્તાવેજ</th>
+              <th class="px-4 py-3" data-i18n="colStatus">સ્થિતિ</th>
+              <th class="px-4 py-3 text-right" data-i18n="colAction">ચકાસણી ક્રિયા</th>
+            </tr>
+          </thead>
+          <tbody id="queueTableBody" class="divide-y divide-slate-200">
+            <!-- Injected by operator.js -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <!-- END GENERAL KIOSK QUEUE -->
+
+    <!-- AYUSHMAN PM-JAY QUEUE SECTION -->
+    <div id="sectionAyushmanQueue" class="space-y-6 hidden">
+      <!-- Ayushman Metrics -->
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-[11px] uppercase font-bold text-slate-500">કુલ અરજીઓ (Total)</div>
+          <div id="statAyuTotal" class="text-2xl font-black text-slate-800 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border-2 border-amber-200 shadow-sm">
+          <div class="text-[11px] uppercase font-bold text-amber-700">ચકાસણી બાકી (Pending)</div>
+          <div id="statAyuPending" class="text-2xl font-black text-amber-700 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border-2 border-blue-200 shadow-sm">
+          <div class="text-[11px] uppercase font-bold text-blue-700">સત્તાવાર પોર્ટલ (Forwarded)</div>
+          <div id="statAyuForwarded" class="text-2xl font-black text-blue-700 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border-2 border-emerald-200 shadow-sm">
+          <div class="text-[11px] uppercase font-bold text-emerald-700">મંજૂર (Approved)</div>
+          <div id="statAyuApproved" class="text-2xl font-black text-emerald-700 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border-2 border-red-200 shadow-sm">
+          <div class="text-[11px] uppercase font-bold text-red-700">નામંજૂર (Rejected)</div>
+          <div id="statAyuRejected" class="text-2xl font-black text-red-700 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Ayushman Filter & Table Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xl">🏥</span>
+              <h2 class="text-lg sm:text-xl font-black text-slate-900">
+                આયુષ્માન કાર્ડ અને દસ્તાવેજ સુધારણા કતાર
+              </h2>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">PM-JAY સહાયતા અરજીઓની દસ્તાવેજ ચકાસણી અને સત્તાવાર પોર્ટલ મોકલણી કન્સોલ</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Search Input -->
+            <div class="relative">
+              <input type="text" id="ayuSearchInput" placeholder="URN / નામ / મોબાઈલ..." 
+                     class="text-xs px-3 py-2 pl-8 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:border-blue-600 w-44 sm:w-56"
+                     onkeyup="if(event.key==='Enter') applyAyushmanFilters()">
+              <span class="absolute left-2.5 top-2 text-xs text-slate-400">🔍</span>
+            </div>
+
+            <!-- Status Filter -->
+            <select id="ayuStatusFilter" onchange="applyAyushmanFilters()" class="text-xs px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl font-semibold text-slate-700 focus:outline-none">
+              <option value="all">બધા સ્ટેટસ (All)</option>
+              <option value="submitted">નવી અરજી (Submitted)</option>
+              <option value="awaiting_doc_verification">દસ્તાવેજ ચકાસણી બાકી</option>
+              <option value="additional_docs_required">વધારાના દસ્તાવેજ જરૂરી</option>
+              <option value="under_operator_review">ઓપરેટર સમીક્ષા હેઠળ</option>
+              <option value="forwarded_to_authorized_channel">સત્તાવાર ચેનલ પર મોકલેલ</option>
+              <option value="pending_official_approval">સરકારી મંજૂરી બાકી</option>
+              <option value="approved">મંજૂર (Approved)</option>
+              <option value="rejected">નામંજૂર (Rejected)</option>
+              <option value="closed">બંધ (Closed)</option>
+            </select>
+
+            <!-- Refresh Button -->
+            <button type="button" onclick="loadAyushmanQueue()" title="રીફ્રેશ કરો"
+                    class="p-2 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-xl text-slate-700 font-bold text-xs">
+              🔄
+            </button>
+
+            <!-- Export CSV -->
+            <button type="button" onclick="exportAyushmanCSV()" 
+                    class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center gap-1 shadow-sm transition-all">
+              <span>📥</span>
+              <span>CSV રિપોર્ટ</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ayushman Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-600 uppercase font-bold border-b border-slate-200 tracking-wider">
+              <tr>
+                <th class="px-4 py-3">સંદર્ભ ક્રમાંક (URN) / તારીખ</th>
+                <th class="px-4 py-3">અરજદાર વિગત</th>
+                <th class="px-4 py-3">સુધારા પ્રકારો</th>
+                <th class="px-4 py-3">દસ્તાવેજો</th>
+                <th class="px-4 py-3">સ્ટેટસ</th>
+                <th class="px-4 py-3 text-right">ક્રિયા</th>
+              </tr>
+            </thead>
+            <tbody id="ayuTableBody" class="divide-y divide-slate-200 font-medium">
+              <tr>
+                <td colspan="6" class="p-8 text-center text-slate-400">
+                  ડેટા લોડ થઈ રહ્યો છે...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <!-- END AYUSHMAN QUEUE -->
+  </main>
+
+  <!-- SPLIT-SCREEN VERIFICATION MODAL -->
+  <div id="splitScreenModal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex flex-col p-2 sm:p-4">
+    <div class="bg-white rounded-2xl flex-grow flex flex-col overflow-hidden shadow-2xl border border-slate-300">
+      
+      <!-- Modal Top Title Bar -->
+      <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between border-b border-slate-800">
+        <div class="flex items-center gap-4">
+          <span class="text-xl font-black text-amber-400" data-i18n="splitTitle">
+            વિભાજિત ચકાસણી પેનલ (Split-Screen Verification)
+          </span>
+          <span id="splitUrn" class="font-mono bg-blue-900 text-blue-200 px-3 py-1 rounded-lg text-sm font-bold">
+            GUJ-TSS-2026-000000
+          </span>
+          <span id="splitToken" class="font-bold bg-amber-500 text-slate-950 px-2.5 py-0.5 rounded text-xs">
+            T-000
+          </span>
+        </div>
+        <button onclick="closeVerificationModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-red-700 text-white font-bold flex items-center justify-center transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <!-- Split Layout Body: 60% Left (Details + Doc Viewer) | 40% Right (Action Console) -->
+      <div class="flex-grow flex flex-col lg:flex-row overflow-hidden">
+        
+        <!-- LEFT PANEL: CITIZEN DATA & INTERACTIVE DOCUMENT VIEWER (60%) -->
+        <div class="lg:w-3/5 p-4 sm:p-6 overflow-y-auto border-r border-slate-200 space-y-4 bg-slate-50">
+          
+          <!-- Citizen Basic Details Header Strip -->
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div>
+              <span class="text-slate-500 font-semibold">અરજદાર:</span>
+              <span id="splitCitizenName" class="font-bold text-slate-900 block text-sm">-</span>
+            </div>
+            <div>
+              <span class="text-slate-500 font-semibold">મોબાઈલ નંબર:</span>
+              <span id="splitMobile" class="font-bold text-slate-900 block text-sm">-</span>
+            </div>
+            <div>
+              <span class="text-slate-500 font-semibold">માસ્ક આધાર:</span>
+              <span id="splitAadhaar" class="font-bold text-slate-900 block text-sm">-</span>
+            </div>
+            <div>
+              <span class="text-slate-500 font-semibold">અરજી તારીખ:</span>
+              <span id="splitSubmittedAt" class="font-bold text-slate-900 block text-sm">-</span>
+            </div>
+          </div>
+
+          <!-- Side-by-Side Old vs New Comparison Card -->
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <h4 class="text-xs uppercase font-bold text-slate-500 tracking-wider mb-2">
+              વિગતવાર સરખામણી (Old vs Requested New Details)
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                <span class="text-xs font-bold text-slate-600 uppercase block mb-1">હાલનો રેકોર્ડ (Current):</span>
+                <div id="splitCurrentDataBox" class="space-y-1"></div>
+              </div>
+              <div class="bg-emerald-50 p-3 rounded-lg border border-emerald-300">
+                <span class="text-xs font-bold text-emerald-800 uppercase block mb-1">નવી વિનંતી (Requested Update):</span>
+                <div id="splitRequestedDataBox" class="space-y-1"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Document Viewer Section -->
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                <span>🔍</span> <span id="viewerDocTitle">પુરાવાનો દસ્તાવેજ</span>
+              </h4>
+              <div class="flex items-center gap-2">
+                <a id="operatorDocDownloadBtn" href="#" target="_blank" download class="hidden px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg transition-colors items-center gap-1">
+                  <span>📥</span> <span>ડાઉનલોડ</span>
+                </a>
+                <span class="text-xs text-slate-500">સ્ક્રોલ વ્હીલથી ઝૂમ કરો અથવા ખેંચીને પેન કરો</span>
+              </div>
+            </div>
+
+            <!-- Multi-Document Selector Tabs -->
+            <div id="viewerDocTabs" class="flex flex-wrap gap-1.5 mb-3 p-1.5 bg-slate-50 rounded-xl border border-slate-200">
+              <!-- Dynamically populated by operator.js -->
+            </div>
+
+            <!-- Viewport Container -->
+            <div id="docViewerBox" class="doc-viewer-container relative min-h-[420px] flex items-center justify-center overflow-hidden bg-slate-900 rounded-xl">
+              <!-- Floating Zoom & Rotate Toolbar (for images) -->
+              <div id="operatorViewerToolbar" class="doc-viewer-toolbar">
+                <button type="button" onclick="zoomInDoc()" class="doc-tool-btn" title="ઝૂમ ઇન (+)">➕</button>
+                <button type="button" onclick="zoomOutDoc()" class="doc-tool-btn" title="ઝૂમ આઉટ (-)">➖</button>
+                <button type="button" onclick="rotateDoc()" class="doc-tool-btn" title="રોટેટ ૯૦°">↻</button>
+                <button type="button" onclick="resetDocTransform()" class="doc-tool-btn" title="રીસેટ વ્યુ">↺</button>
+              </div>
+
+              <!-- Document Image / SVG Display -->
+              <img id="viewerImage" src="" alt="Document Preview" class="doc-viewer-img" draggable="false">
+
+              <!-- Document PDF Iframe Display -->
+              <iframe id="viewerPdfIframe" class="w-full h-full min-h-[420px] rounded-lg border border-slate-700 hidden bg-white"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL: OPERATOR ACTION CONSOLE (40%) -->
+        <div class="lg:w-2/5 p-4 sm:p-6 bg-white flex flex-col justify-between overflow-y-auto space-y-6">
+          <div>
+            <div class="border-b pb-3 mb-4">
+              <h3 class="text-lg font-black text-slate-900" data-i18n="rightOperatorAction">
+                ઓપરેટર નિર્ણય કન્સોલ
+              </h3>
+              <p class="text-xs text-slate-500">
+                સેવા: <span id="splitService" class="font-bold text-blue-900">-</span>
+              </p>
+            </div>
+
+            <!-- Verification Checklist -->
+            <div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200 mb-6">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600">
+                ચકાસણી ચેકલિસ્ટ (Mandatory Verification Criteria):
+              </h4>
+              <label class="flex items-start gap-2 text-sm text-slate-800 cursor-pointer">
+                <input type="checkbox" id="chkVerify1" class="w-5 h-5 mt-0.5 text-blue-700 rounded focus:ring-blue-500">
+                <span data-i18n="chkPoiValid">ઓળખ / સરનામાનો પુરાવો કાયદેસર અને માન્ય છે.</span>
+              </label>
+              <label class="flex items-start gap-2 text-sm text-slate-800 cursor-pointer">
+                <input type="checkbox" id="chkVerify2" class="w-5 h-5 mt-0.5 text-blue-700 rounded focus:ring-blue-500">
+                <span data-i18n="chkDetailsMatch">ફોર્મમાં ભરેલી વિગત દસ્તાવેજ સાથે પૂર્ણ સુસંગત છે.</span>
+              </label>
+              <label class="flex items-start gap-2 text-sm text-slate-800 cursor-pointer">
+                <input type="checkbox" id="chkVerify3" class="w-5 h-5 mt-0.5 text-blue-700 rounded focus:ring-blue-500">
+                <span data-i18n="chkLegible">દસ્તાવેજની ઝાંખી વગરની સ્પષ્ટ નકલ છે.</span>
+              </label>
+            </div>
+
+            <!-- Standardized Rejection Reason Box (Conditional) -->
+            <div id="rejectReasonSection" class="hidden mb-4 p-4 bg-red-50 border border-red-200 rounded-xl space-y-2">
+              <label class="block text-xs font-bold text-red-900 uppercase" data-i18n="rejReasonSelect">
+                નામંજૂર કરવાનું સત્તાવાર કારણ પસંદ કરો:
+              </label>
+              <select id="rejectionReasonSelect" class="w-full text-sm px-3 py-2 bg-white border border-red-300 rounded-lg text-slate-900 font-semibold focus:outline-none">
+                <option value="">-- કારણ પસંદ કરો --</option>
+                <option value="અસ્પષ્ટ અથવા વંચાય નહીં તેવો દસ્તાવેજ">અસ્પષ્ટ અથવા વંચાય નહીં તેવો દસ્તાવેજ (Blurry Document)</option>
+                <option value="સરનામાનો પુરાવો અમાન્ય / અધૂરો છે">સરનામાનો પુરાવો અમાન્ય / અધૂરો છે (Invalid / Incomplete POA)</option>
+                <option value="નામ અથવા જન્મ તારીખમાં મેળ ખાતો નથી">નામ અથવા જન્મ તારીખમાં મેળ ખાતો નથી (Name / DOB Mismatch)</option>
+                <option value="બનાવતી અથવા બિન-અધિકૃત દસ્તાવેજ">બનાવતી અથવા બિન-અધિકૃત દસ્તાવેજ (Forged / Unauthorized Document)</option>
+                <option value="અન્ય સરકારી નિયમાનુસાર કારણ">અન્ય સરકારી નિયમાનુસાર કારણ (Other Official Discrepancy)</option>
+              </select>
+            </div>
+
+            <!-- Operator Remarks Input -->
+            <div class="mb-4">
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">
+                અધિકારી નોંધ / રિમાર્ક્સ (Remarks):
+              </label>
+              <textarea id="operatorRemarksInput" rows="3" placeholder="ઓપરેટર અથવા મામલતદાર નોંધ દાખલ કરો..." 
+                        class="w-full text-sm p-3 bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-blue-700"></textarea>
+            </div>
+          </div>
+
+          <!-- Action Buttons Bar -->
+          <div class="pt-4 border-t border-slate-200 space-y-2">
+            <!-- Approve Button -->
+            <button type="button" onclick="submitDecision('approve')" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-lg shadow-lg flex items-center justify-center gap-2 transition-all">
+              <span>✓</span>
+              <span data-i18n="btnApprove">મંજૂર કરો (Approve)</span>
+            </button>
+
+            <!-- Secondary Actions Grid -->
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="showRejectReasonModal(); submitDecision('reject')" class="py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold text-sm shadow transition-all flex items-center justify-center gap-1">
+                <span>✖</span>
+                <span data-i18n="btnReject">નામંજૂર કરો</span>
+              </button>
+
+              <button type="button" onclick="submitDecision('send_back')" class="py-2.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-bold text-sm shadow transition-all flex items-center justify-center gap-1">
+                <span>↩</span>
+                <span data-i18n="btnSendBack">પરત મોકલો</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- AYUSHMAN APPLICATION REVIEW MODAL -->
+  <div id="ayushmanReviewModal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex flex-col p-2 sm:p-4">
+    <div class="bg-white rounded-2xl flex-grow flex flex-col overflow-hidden shadow-2xl border border-slate-300">
+      
+      <!-- Top Bar -->
+      <div class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between border-b border-slate-800">
+        <div class="flex items-center gap-3">
+          <span class="text-xl">🏥</span>
+          <div>
+            <span class="text-base font-black text-amber-400">
+              આયુષ્માન કાર્ડ સહાયતા અને દસ્તાવેજ ચકાસણી કન્સોલ
+            </span>
+            <span class="text-xs text-slate-400 ml-2 hidden sm:inline">(PM-JAY Kiosk Assistance Desk)</span>
+          </div>
+          <span id="ayuModalUrn" class="font-mono bg-blue-900 text-blue-200 px-3 py-1 rounded-lg text-xs font-bold">
+            AYU-GUJ-...
+          </span>
+          <span id="ayuModalStatusBadge" class="font-bold text-xs px-2.5 py-0.5 rounded-full bg-slate-800 text-white">
+            -
+          </span>
+        </div>
+        <button onclick="closeAyushmanModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-red-700 text-white font-bold flex items-center justify-center transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <!-- Statutory Disclaimer Strip -->
+      <div class="bg-amber-50 border-b border-amber-200 px-6 py-2 flex items-center justify-between text-xs text-amber-900">
+        <div>
+          <strong>⚠️ મહત્વપૂર્ણ નીતિ:</strong> આ કિયોસ્ક માત્ર સહાયતા અને ચકાસણી પોર્ટલ છે. સત્તાવાર આયુષ્માન કાર્ડ રેકોર્ડમાં વાસ્તવિક ફેરફાર માત્ર ભારત સરકારના 
+          <a href="https://beneficiary.nha.gov.in/" target="_blank" class="underline font-bold text-blue-800">PM-JAY Beneficiary Portal</a> દ્વારા જ થાય છે.
+        </div>
+        <a href="https://beneficiary.nha.gov.in/" target="_blank" class="px-2.5 py-1 bg-amber-200 hover:bg-amber-300 rounded font-bold text-[11px] text-amber-950 flex items-center gap-1">
+          <span>સત્તાવાર પોર્ટલ ખોલો ↗</span>
+        </a>
+      </div>
+
+      <!-- Main Split Layout -->
+      <div class="flex-grow flex flex-col lg:flex-row overflow-hidden">
+        <!-- Left: Applicant Details, Corrections, Documents & History (60%) -->
+        <div class="lg:w-3/5 p-4 sm:p-6 overflow-y-auto border-r border-slate-200 space-y-4 bg-slate-50">
+          
+          <!-- Basic Info Strip -->
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div>
+              <span class="text-slate-500 font-semibold block">અરજદારનું નામ:</span>
+              <span id="ayuModalApplicantName" class="font-bold text-slate-900 text-sm">-</span>
+            </div>
+            <div>
+              <span class="text-slate-500 font-semibold block">મોબાઈલ નંબર:</span>
+              <span id="ayuModalMobile" class="font-bold text-slate-900 text-sm font-mono">-</span>
+            </div>
+            <div>
+              <span class="text-slate-500 font-semibold block">આધાર (છેલ્લા 4):</span>
+              <span id="ayuModalAadhaar" class="font-bold text-slate-900 text-sm font-mono">-</span>
+            </div>
+            <div>
+              <span class="text-slate-500 font-semibold block">સ્થળ:</span>
+              <span id="ayuModalLocation" class="font-bold text-slate-900 text-sm">-</span>
+            </div>
+          </div>
+
+          <!-- Existing PM-JAY / Beneficiary Ref -->
+          <div class="bg-blue-50 border border-blue-200 p-3 rounded-xl flex items-center justify-between text-xs text-blue-900">
+            <div>
+              <span class="font-semibold text-blue-700">વિદ્યમાન આયુષ્માન / રેશનકાર્ડ નંબર:</span>
+              <span id="ayuModalExistingNumber" class="font-mono font-black text-sm ml-2">-</span>
+            </div>
+            <div id="ayuModalLanguage" class="text-slate-500">
+              ભાષા: <span class="font-bold text-slate-800">ગુજરાતી</span>
+            </div>
+          </div>
+
+          <!-- Requested Corrections Section -->
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <h4 class="text-xs uppercase font-bold text-slate-500 tracking-wider mb-2">
+              વિનંતી કરેલ સુધારાની વિગતો (Requested Corrections)
+            </h4>
+            <div id="ayuModalCorrectionsList" class="space-y-2">
+              <!-- Injected by operator.js -->
+            </div>
+          </div>
+
+          <!-- Supporting Documents Checklist -->
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="text-xs uppercase font-bold text-slate-500 tracking-wider">
+                અપલોડ કરેલા સહાયક દસ્તાવેજો (Documents Checklist)
+              </h4>
+              <span class="text-[11px] text-slate-400">સુરક્ષિત સંગ્રહ</span>
+            </div>
+            <div id="ayuModalDocsList" class="space-y-3">
+              <!-- Injected by operator.js -->
+            </div>
+          </div>
+
+          <!-- Verification Notes & Timeline -->
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <h4 class="text-xs uppercase font-bold text-slate-500 tracking-wider mb-2">
+              ઓડિટ લોગ અને હિસ્ટ્રી (Audit Trail & Status History)
+            </h4>
+            <div id="ayuModalHistoryTimeline" class="space-y-2 max-h-48 overflow-y-auto text-xs pr-1">
+              <!-- Injected by operator.js -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: Action & Status Console (40%) -->
+        <div class="lg:w-2/5 p-4 sm:p-6 overflow-y-auto space-y-4 bg-white flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="border-b border-slate-200 pb-3">
+              <h3 class="text-sm font-black text-slate-900 uppercase">ઓપરેટર ચકાસણી કન્સોલ</h3>
+              <p class="text-xs text-slate-500">દસ્તાવેજ ચકાસો અને સત્તાવાર પ્રક્રિયા સ્ટેટસ અપડેટ કરો</p>
+            </div>
+
+            <!-- Status Selector -->
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">
+                નવું એપ્લિકેશન સ્ટેટસ (Status Transition):
+              </label>
+              <select id="ayuNewStatusSelect" class="w-full text-xs sm:text-sm p-2.5 bg-slate-50 border border-slate-300 rounded-xl font-bold text-slate-800 focus:outline-none focus:border-blue-600">
+                <option value="awaiting_doc_verification">Awaiting Document Verification (દસ્તાવેજ ચકાસણી બાકી)</option>
+                <option value="under_operator_review">Under Operator Review (ઓપરેટર સમીક્ષા હેઠળ)</option>
+                <option value="additional_docs_required">Additional Documents Required (વધારાના પુરાવા જરૂરી)</option>
+                <option value="forwarded_to_authorized_channel">Forwarded to Authorized Channel (સત્તાવાર પોર્ટલ પર મોકલેલ)</option>
+                <option value="pending_official_approval">Pending Official Approval (સરકારી મંજૂરી બાકી)</option>
+                <option value="approved">Approved (સફળતાપૂર્વક ચકાસાયેલ / પૂર્ણ)</option>
+                <option value="rejected">Rejected (નામંજૂર)</option>
+                <option value="closed">Closed (બંધ)</option>
+              </select>
+            </div>
+
+            <!-- Official NHA Reference / Grievance ID -->
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">
+                સત્તાવાર PM-JAY રેફરન્સ / ગ્રીવન્સ નંબર (જો ઉપલબ્ધ હોય):
+              </label>
+              <input type="text" id="ayuOfficialRefInput" placeholder="દા.ત. PMJAY-REF-987654"
+                     class="w-full text-xs sm:text-sm p-2.5 bg-slate-50 border border-slate-300 rounded-xl font-mono focus:bg-white focus:outline-none focus:border-blue-600">
+              <p class="text-[11px] text-slate-400 mt-1">સત્તાવાર પોર્ટલ પર સબમિટ કર્યા પછી મળેલ રેફરન્સ નંબર અહી નોંધો</p>
+            </div>
+
+            <!-- Operator Remarks / Citizen Notes -->
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">
+                ચકાસણી નોંધ / નાગરિક માટે સૂચના (Remarks):
+              </label>
+              <textarea id="ayuRemarksInput" rows="3" placeholder="નાગરિક અથવા ઓપરેટર માટે જરૂરી સૂચના લખો..."
+                        class="w-full text-xs sm:text-sm p-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:border-blue-600"></textarea>
+            </div>
+
+            <!-- Quick Action Buttons -->
+            <div class="grid grid-cols-2 gap-2 pt-2">
+              <button type="button" onclick="promptRequestAdditionalDoc()" 
+                      class="p-2.5 bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 rounded-xl text-xs font-bold flex items-center justify-center gap-1 transition-all">
+                <span>📎</span>
+                <span>વધારાના દસ્તાવેજ માગો</span>
+              </button>
+              <button type="button" onclick="promptAddInternalNote()" 
+                      class="p-2.5 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 rounded-xl text-xs font-bold flex items-center justify-center gap-1 transition-all">
+                <span>📝</span>
+                <span>આંતરિક નોંધ ઉમેરો</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Main Status Update Submit -->
+          <div class="pt-4 border-t border-slate-200 space-y-2">
+            <button type="button" id="btnUpdateAyuStatus" onclick="submitAyushmanStatusUpdate()" 
+                    class="w-full py-3.5 bg-blue-900 hover:bg-blue-800 text-white rounded-xl font-black text-sm shadow-lg flex items-center justify-center gap-2 transition-all">
+              <span>✓</span>
+              <span>સ્ટેટસ અપડેટ સાચવો (Save Status)</span>
+            </button>
+            <button type="button" onclick="closeAyushmanModal()" 
+                    class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl font-bold text-xs">
+              રદ કરો
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECURE DOCUMENT PREVIEW MODAL -->
+  <div id="ayuDocPreviewModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex flex-col p-4">
+    <div class="bg-white rounded-2xl flex-grow flex flex-col overflow-hidden max-w-5xl w-full mx-auto shadow-2xl">
+      <div class="bg-slate-900 text-white px-5 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-amber-400 font-bold text-sm">🔒 સુરક્ષિત દસ્તાવેજ વ્યૂઅર</span>
+          <span id="ayuDocPreviewTitle" class="text-xs text-slate-300 font-mono"></span>
+        </div>
+        <button onclick="closeDocPreviewModal()" class="w-7 h-7 rounded-full bg-slate-800 hover:bg-red-700 text-white font-bold flex items-center justify-center text-xs">
+          ✕
+        </button>
+      </div>
+      <div class="flex-grow bg-slate-100 flex items-center justify-center p-2 overflow-auto" id="ayuDocPreviewContainer">
+        <!-- Rendered img or iframe -->
+      </div>
+    </div>
+  </div>
+
+  <!-- OPERATOR LOGIN MODAL -->
+  <div id="loginModal" class="hidden kiosk-modal-backdrop">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-2 border-slate-300">
+      <div class="text-center mb-6">
+        <div class="w-16 h-16 bg-blue-900 text-white rounded-2xl mx-auto flex items-center justify-center text-3xl font-black mb-3 shadow-lg">
+          🏛️
+        </div>
+        <h2 class="text-2xl font-black text-slate-900" data-i18n="opLoginHeader">
+          અધિકારી લૉગિન
+        </h2>
+        <p class="text-xs text-slate-500 mt-1">
+          તાલુકા સેવા સદન - સુરક્ષિત ઓપરેટર & સુપરવાઈઝર પોર્ટલ
+        </p>
+      </div>
+
+      <!-- Quick Demo Credentials Fill -->
+      <div class="mb-5 bg-slate-50 p-3 rounded-xl border border-slate-200">
+        <span class="text-xs font-bold text-slate-600 block mb-2">ડેમો લૉગિન માટે ક્લિક કરો:</span>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="fillDemoAccount('operator')" class="px-2 py-1.5 bg-white hover:bg-blue-50 text-blue-900 border border-slate-300 rounded text-xs font-bold text-left">
+            👤 ડેસ્ક ઓપરેટર<br><span class="text-[10px] text-slate-500 font-mono">operator1</span>
+          </button>
+          <button type="button" onclick="fillDemoAccount('supervisor')" class="px-2 py-1.5 bg-white hover:bg-blue-50 text-blue-900 border border-slate-300 rounded text-xs font-bold text-left">
+            🎖️ નાયબ મામલતદાર<br><span class="text-[10px] text-slate-500 font-mono">mamlatdar1</span>
+          </button>
+        </div>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-sm font-bold text-slate-800 mb-1" data-i18n="opUsername">યુઝરનેમ</label>
+          <input type="text" id="loginUsername" name="username" required value="operator1" 
+                 class="w-full text-base px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:border-blue-700 focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-slate-800 mb-1" data-i18n="opPassword">પાસવર્ડ</label>
+          <input type="password" id="loginPassword" name="password" required value="Seva@2026" 
+                 class="w-full text-base px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:border-blue-700 focus:outline-none">
+        </div>
+        <button type="submit" id="btnLoginSubmit" class="w-full py-3 bg-blue-900 hover:bg-blue-800 text-white font-black text-base rounded-xl shadow-lg transition-all" data-i18n="btnLogin">
+          લૉગિન કરો
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/i18n.js"></script>
+  <script src="js/operator.js"></script>
+  <script>
+    document.getElementById('todayDateStr').textContent = new Date().toLocaleDateString('gu-IN', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    });
+  </script>
+</body>
+</html>

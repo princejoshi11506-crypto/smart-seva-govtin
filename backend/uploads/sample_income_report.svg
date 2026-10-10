@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" width="100%" height="100%">
+  <rect width="600" height="480" fill="#fffdfa" stroke="#78350f" stroke-width="3"/>
+  <rect x="20" y="20" width="560" height="440" fill="none" stroke="#b45309" stroke-width="1"/>
+  
+  <text x="300" y="55" font-family="'Noto Sans Gujarati', Arial" font-size="18" font-weight="bold" fill="#78350f" text-anchor="middle">ગુજરાત સરકાર - મહેસૂલ વિભાગ</text>
+  <text x="300" y="78" font-family="'Noto Sans Gujarati', Arial" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">તલાટી કમ મંત્રીની કચેરી - ગ્રામ પંચાયત સાણંદ</text>
+  <text x="300" y="100" font-family="'Noto Sans Gujarati', Arial" font-size="12" fill="#64748b" text-anchor="middle">વાર્ષિક આવક ચકાસણી પંચનામા પ્રમાણપત્ર</text>
+  <line x1="80" y1="110" x2="520" y2="110" stroke="#78350f" stroke-width="1.5"/>
+
+  <!-- Content -->
+  <text x="60" y="150" font-family="'Noto Sans Gujarati', Arial" font-size="13" fill="#1e293b">આથી પ્રમાણપત્ર આપવામાં આવે છે કે અરજદાર:</text>
+  <text x="60" y="180" font-family="'Noto Sans Gujarati', Arial" font-size="14" font-weight="bold" fill="#0f172a">શ્રી કલ્પેશભાઈ મોહનભાઈ દેસાઈ</text>
+  <text x="60" y="210" font-family="'Noto Sans Gujarati', Arial" font-size="13" fill="#334155">રહેવાસી: સાણંદ, તાલુકો: સાણંદ, જિલ્લો: અમદાવાદ નાઓ અમારા ગામના કાયમી વતની છે.</text>
+  <text x="60" y="240" font-family="'Noto Sans Gujarati', Arial" font-size="13" fill="#334155">સ્થળ તપાસ અને પંચોની રૂબરૂ પૂછપરછ મુજબ તેઓનો મુખ્ય વ્યવસાય:</text>
+  <text x="60" y="270" font-family="'Noto Sans Gujarati', Arial" font-size="14" font-weight="bold" fill="#047857">ખેતી અને પશુપાલન (Dairy & Agriculture)</text>
+  <text x="60" y="300" font-family="'Noto Sans Gujarati', Arial" font-size="13" fill="#334155">કુટુંબના તમામ સાધનોમાંથી થતી કુલ વાર્ષિક આવક અંદાજે:</text>
+  <text x="60" y="330" font-family="'Noto Sans Gujarati', Arial" font-size="16" font-weight="bold" fill="#b45309">રૂપિયા ૧,૨૦,૦૦૦/- (અંકે રૂપિયા એક લાખ વીસ હજાર પુરા) થાય છે.</text>
+
+  <!-- Official Stamp & Sign -->
+  <circle cx="150" cy="400" r="35" fill="none" stroke="#78350f" stroke-width="2"/>
+  <text x="150" y="395" font-family="'Noto Sans Gujarati', Arial" font-size="9" font-weight="bold" fill="#78350f" text-anchor="middle">ગ્રામ પંચાયત સિક્કો</text>
+  <text x="150" y="410" font-family="Arial" font-size="8" fill="#78350f" text-anchor="middle">SANAND G.P.</text>
+
+  <text x="450" y="380" font-family="'Noto Sans Gujarati', Arial" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">(સહી / સિક્કો)</text>
+  <text x="450" y="405" font-family="'Noto Sans Gujarati', Arial" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">તલાટી કમ મંત્રી</text>
+  <text x="450" y="425" font-family="'Noto Sans Gujarati', Arial" font-size="11" fill="#475569" text-anchor="middle">ગ્રામ પંચાયત સાણંદ, જિ. અમદાવાદ</text>
+</svg>

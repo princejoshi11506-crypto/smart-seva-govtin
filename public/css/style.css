@@ -1,0 +1,301 @@
+/*
+ * Smart Seva Kiosk / Portal (સ્માર્ટ સેવા કેન્દ્ર)
+ * Gujarat Government Digital Seva Sadan Theme
+ * Responsive for Touchscreen Kiosks, Tablets, and Desktop Monitors
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --font-gujarati: 'Noto Sans Gujarati', 'Shruti', 'Gujarati MT', sans-serif;
+  --font-latin: 'Inter', system-ui, -apple-system, sans-serif;
+  
+  /* Gujarat Government Official Palette */
+  --gov-navy-900: #0a1e3f;
+  --gov-navy-800: #102a54;
+  --gov-navy-700: #1b3d75;
+  --gov-saffron-600: #ea580c;
+  --gov-saffron-500: #f97316;
+  --gov-saffron-100: #ffedd5;
+  --gov-green-700: #15803d;
+  --gov-green-600: #16a34a;
+  --gov-green-50: #f0fdf4;
+  --gov-gold: #d97706;
+  --gov-gold-light: #fef3c7;
+  
+  --bg-kiosk: #f8fafc;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  
+  --touch-target: 52px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-gujarati), var(--font-latin);
+  background-color: var(--bg-kiosk);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Kiosk Big Touch Targets & Smooth Scrolling */
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+.kiosk-btn {
+  min-height: var(--touch-target);
+  font-size: 1.1rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  transition: all 0.15s ease-in-out;
+  cursor: pointer;
+  user-select: none;
+  border: none;
+}
+
+.kiosk-btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #1e3a8a 0%, #0f2557 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%);
+  box-shadow: 0 6px 16px rgba(30, 58, 138, 0.35);
+}
+
+.btn-saffron {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+}
+.btn-saffron:hover {
+  background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+}
+
+.btn-green {
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+}
+.btn-green:hover {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+}
+
+.btn-red {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+}
+.btn-red:hover {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+.btn-outline {
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  color: #334155;
+}
+.btn-outline:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+/* Gujarat Gov Header Bar */
+.gov-topbar {
+  background: linear-gradient(90deg, #ea580c 0%, #ffffff 50%, #16a34a 100%);
+  height: 6px;
+  width: 100%;
+}
+
+.header-container {
+  background: #ffffff;
+  border-bottom: 2px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+/* Service Card Grid */
+.service-card {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card:hover {
+  border-color: #2563eb;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.15);
+}
+
+.service-card.selected {
+  border-color: #1e3a8a;
+  background: #f8fafc;
+  box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.2);
+}
+
+.service-icon-box {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  margin-bottom: 1rem;
+}
+
+/* Interactive Document Viewer in Split Screen */
+.doc-viewer-container {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  background: #1e293b;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.doc-viewer-img {
+  max-width: 100%;
+  max-height: 100%;
+  transition: transform 0.15s ease-out;
+  cursor: grab;
+}
+
+.doc-viewer-img:active {
+  cursor: grabbing;
+}
+
+.doc-viewer-toolbar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(8px);
+  border-radius: 8px;
+  padding: 4px;
+  display: flex;
+  gap: 6px;
+  z-index: 10;
+}
+
+.doc-tool-btn {
+  background: transparent;
+  color: #ffffff;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+.doc-tool-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Status Badges */
+.badge-pending {
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+.badge-approved {
+  background-color: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+.badge-rejected {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+.badge-sendback {
+  background-color: #e0f2fe;
+  color: #075985;
+  border: 1px solid #bae6fd;
+}
+
+/* Modal styling */
+.kiosk-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 1rem;
+}
+
+/* Print Styles for Official Receipt */
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .receipt-box {
+    box-shadow: none !important;
+    border: 1px solid #000 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+}
+
+/* OTP 6-Digit Box Interactive Enhancements */
+.otp-digit-box {
+  caret-color: #1e3a8a;
+  transition: all 0.15s ease-in-out;
+}
+.otp-digit-box:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(30, 58, 138, 0.15);
+}
+.otp-shake {
+  animation: otpShake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+@keyframes otpShake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+

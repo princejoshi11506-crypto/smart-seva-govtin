@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>સ્માર્ટ સેવા કેન્દ્ર | તાલુકા સેવા સદન (ગુજરાત સરકાર)</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏛️</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col font-sans select-none">
+
+  <!-- Gujarat Government Tricolor Stripe -->
+  <div class="gov-topbar"></div>
+
+  <!-- Header Section -->
+  <header class="header-container sticky top-0 z-40 bg-white shadow-sm border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- Gujarat Emblem Symbol -->
+        <div class="w-12 h-12 bg-amber-50 rounded-full border-2 border-amber-600 flex items-center justify-center text-amber-900 font-bold shadow-sm">
+          <span class="text-2xl">🏛️</span>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-amber-700 uppercase tracking-wider" data-i18n="govtGujarat">
+            ગુજરાત સરકાર - નાગરિક ડિજિટલ સેવાઓ
+          </div>
+          <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight" data-i18n="portalTitle">
+            સ્માર્ટ સેવા કેન્દ્ર / કિઓસ્ક
+          </h1>
+          <p class="text-xs text-slate-500 hidden sm:block" data-i18n="portalSubtitle">
+            તાલુકા સેવા સદન - મહેસૂલ & નાગરિક સેવા પોર્ટલ
+          </p>
+        </div>
+      </div>
+
+      <!-- Live Clock & Controls -->
+      <div class="flex items-center gap-3">
+        <div id="liveClock" class="hidden md:block text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
+          --:--:--
+        </div>
+
+        <!-- Voice Guidance Button -->
+        <button onclick="speakInstruction('સ્માર્ટ સેવા કેન્દ્રમાં આપનું સ્વાગત છે. સ્ક્રીન પર દર્શાવેલ સેવા પસંદ કરો.', 'Welcome to Smart Seva Kiosk. Please select a service from the screen.')" 
+                class="px-3 py-2 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-xl text-sm font-bold flex items-center gap-1.5 transition-colors" title="અવાજ સહાય">
+          <span>🔊</span>
+          <span class="hidden sm:inline" data-i18n="voiceHelp">અવાજ સહાય</span>
+        </button>
+
+        <!-- Bilingual Switcher -->
+        <button id="btnLangToggle" onclick="toggleLanguage()" 
+                class="px-4 py-2 bg-blue-900 hover:bg-blue-800 text-white rounded-xl text-sm font-bold transition-all shadow-sm flex items-center gap-1">
+          <span>🌐</span>
+          <span>English</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Hub -->
+    <div class="bg-slate-900 text-white px-4 sm:px-6 lg:px-8 py-2.5">
+      <div class="max-w-7xl mx-auto flex items-center justify-between text-sm font-bold">
+        <div class="flex items-center gap-2 sm:gap-6">
+          <a href="index.html" class="text-amber-400 hover:text-white flex items-center gap-1.5 transition-colors">
+            <span>🖥️</span>
+            <span data-i18n="navKiosk">નાગરિક કિઓસ્ક (નવી અરજી)</span>
+          </a>
+          <a href="ayushman.html" class="text-emerald-400 hover:text-white flex items-center gap-1.5 transition-colors">
+            <span>🏥</span>
+            <span data-i18n="navAyushman">આયુષ્માન PM-JAY સેવાઓ</span>
+          </a>
+          <a href="track.html" class="text-slate-300 hover:text-white flex items-center gap-1.5 transition-colors">
+            <span>🔍</span>
+            <span data-i18n="navTrack">અરજી સ્થિતિ ટ્રેકિંગ</span>
+          </a>
+        </div>
+        <div>
+          <a href="operator.html" class="bg-amber-600 hover:bg-amber-500 text-white px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition-all">
+            <span>🛡️</span>
+            <span data-i18n="navOperator">સરકારી અધિકારી / ઓપરેટર પોર્ટલ</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Ayushman Bharat Highlight Quick Access Banner -->
+  <div class="max-w-7xl mx-auto px-4 pt-4 w-full">
+    <div class="bg-gradient-to-r from-emerald-900 via-teal-900 to-blue-950 text-white rounded-2xl p-4 sm:p-5 shadow-lg flex flex-col md:flex-row items-center justify-between gap-4 border border-emerald-700">
+      <div class="flex items-center gap-4 text-center md:text-left">
+        <div class="w-12 h-12 bg-amber-400 text-slate-950 rounded-2xl flex items-center justify-center text-2xl font-black shadow flex-shrink-0">
+          🏥
+        </div>
+        <div>
+          <div class="flex items-center justify-center md:justify-start gap-2">
+            <span class="px-2 py-0.5 bg-emerald-500/30 text-emerald-300 rounded text-[10px] font-black uppercase tracking-wider">નવું મોડ્યુલ (New)</span>
+            <span class="text-xs text-amber-300 font-bold">PM-JAY આયુષ્માન ભારત કાર્ડ સહાય</span>
+          </div>
+          <h2 class="text-lg sm:text-xl font-black tracking-tight mt-0.5">આયુષ્માન કાર્ડ નામ, જન્મ તારીખ, જાતિ સુધારણા & e-KYC સેવાઓ</h2>
+          <p class="text-xs text-slate-300 mt-0.5">સરકારી હોસ્પિટલ સારવાર માટે આયુષ્માન કાર્ડ સુધારણા અને દસ્તાવેજ અપલોડ સહાય.</p>
+        </div>
+      </div>
+      <a href="ayushman.html" 
+         class="px-5 py-3 bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-slate-950 font-black rounded-xl text-xs sm:text-sm shadow-md transition-all whitespace-nowrap flex items-center gap-2">
+        <span>આયુષ્માન પોર્ટલ ખોલો</span> <span>→</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Step Progress Indicator -->
+  <div class="max-w-7xl mx-auto px-4 py-4 w-full">
+    <div class="grid grid-cols-4 gap-2 sm:gap-4 text-center">
+      <div id="stepIndicator1" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-800 text-white transition-all shadow-md">
+        ૧. સેવા પસંદગી
+      </div>
+      <div id="stepIndicator2" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-200 text-slate-600 transition-all">
+        ૨. દસ્તાવેજ ચેકલિસ્ટ
+      </div>
+      <div id="stepIndicator3" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-200 text-slate-600 transition-all">
+        ૩. ફોર્મ & સ્કેનિંગ
+      </div>
+      <div id="stepIndicator4" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-200 text-slate-600 transition-all">
+        ૪. સ્વીકૃતિ પાવતી (URN)
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN KIOSK VIEWPORT -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4">
+
+    <!-- STEP 1: SERVICE SELECTION HUB -->
+    <section id="stepSection1" class="space-y-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900" data-i18n="step1Title">
+            ૧. ઉપલબ્ધ સરકારી સેવા પસંદ કરો
+          </h2>
+          <p class="text-slate-600 mt-1" data-i18n="step1Subtitle">
+            તમારે જે સેવા માટે અરજી કરવી હોય તેના પર ટચ / ક્લિક કરો.
+          </p>
+        </div>
+        <!-- Quick Filter Buttons -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterServices('all')" class="cat-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-blue-800 text-white shadow-sm border border-slate-300 transition-all" data-i18n="categoryAll">
+            બધી સેવાઓ
+          </button>
+          <button onclick="filterServices('Aadhaar')" class="cat-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-700 hover:bg-slate-100 border border-slate-300 transition-all" data-i18n="categoryAadhaar">
+            આધાર સેવાઓ
+          </button>
+          <button onclick="filterServices('Revenue')" class="cat-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-700 hover:bg-slate-100 border border-slate-300 transition-all" data-i18n="categoryRevenue">
+            મહેસૂલ અને પ્રમાણપત્રો
+          </button>
+          <button onclick="filterServices('Supplies')" class="cat-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-700 hover:bg-slate-100 border border-slate-300 transition-all" data-i18n="categoryCivilSupplies">
+            અન્ન & પુરવઠા સેવાઓ
+          </button>
+        </div>
+      </div>
+
+      <!-- Services Touch Grid -->
+      <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered dynamically by kiosk.js -->
+      </div>
+    </section>
+
+    <!-- STEP 2: DYNAMIC DOCUMENT CHECKLIST -->
+    <section id="stepSection2" class="hidden max-w-4xl mx-auto">
+      <div class="bg-white rounded-2xl border-2 border-slate-200 shadow-xl overflow-hidden">
+        <div class="bg-gradient-to-r from-blue-900 to-blue-800 p-6 text-white">
+          <div class="text-xs uppercase tracking-wider text-amber-300 font-bold mb-1">
+            પગલું ૨ / STEP 2
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black" id="checklistServiceTitle">
+            સેવાનું નામ
+          </h2>
+          <p class="text-blue-100 text-sm mt-1" data-i18n="step2Subtitle">
+            અરજી કરતા પહેલા ખાતરી કરો કે તમારી પાસે નીચે મુજબના અસલ દસ્તાવેજો ઉપલબ્ધ છે.
+          </p>
+        </div>
+
+        <div class="p-6 sm:p-8">
+          <div id="checklistContainer">
+            <!-- Dynamic checklist options injected here -->
+          </div>
+
+          <!-- Citizen Confirmation Agreement -->
+          <div class="mt-6 p-4 bg-amber-50 border-2 border-amber-300 rounded-xl flex items-start gap-3">
+            <input type="checkbox" id="confirmDocsCheckbox" class="mt-1 w-6 h-6 text-blue-700 rounded focus:ring-blue-500 cursor-pointer">
+            <label for="confirmDocsCheckbox" class="text-base sm:text-lg font-bold text-amber-950 cursor-pointer" data-i18n="chkConfirmDocs">
+              મારી પાસે ઉપરોક્ત તમામ માન્ય દસ્તાવેજો ઉપલબ્ધ છે અને હું આગળ વધવા માંગુ છું.
+            </label>
+          </div>
+
+          <!-- Navigation Buttons -->
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <button onclick="goToStep(1)" class="w-full sm:w-auto px-6 py-3.5 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl font-bold text-lg transition-all" data-i18n="btnBack">
+              ← પાછા જાઓ
+            </button>
+            <button id="btnProceedToForm" onclick="proceedToForm()" disabled class="w-full sm:w-auto px-8 py-3.5 bg-blue-800 hover:bg-blue-900 text-white rounded-xl font-bold text-lg shadow-lg opacity-50 cursor-not-allowed transition-all flex items-center justify-center gap-2" data-i18n="btnProceedForm">
+              <span>અરજી ફોર્મ ભરો</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: SMART FORM & CAMERA SCAN / UPLOAD -->
+    <section id="stepSection3" class="hidden max-w-4xl mx-auto">
+      <div class="bg-white rounded-2xl border-2 border-slate-200 shadow-xl overflow-hidden">
+        <div class="bg-slate-900 p-6 text-white flex items-center justify-between">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-emerald-400 font-bold mb-1">
+              પગલું ૩ / STEP 3
+            </div>
+            <h2 class="text-2xl font-black" id="formServiceTitle">
+              અરજી ફોર્મ
+            </h2>
+          </div>
+          <button onclick="goToStep(2)" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-sm font-bold">
+            ← પાછા જાઓ
+          </button>
+        </div>
+
+        <form id="kioskCitizenForm" class="p-6 sm:p-8 space-y-8">
+          <!-- Citizen Details Section -->
+          <div>
+            <h3 class="text-xl font-black text-slate-900 border-b pb-2 flex items-center gap-2" data-i18n="secCitizenDetails">
+              <span>👤</span> નાગરિકની મૂળભૂત વિગતો
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+              <div class="relative">
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="text-base font-bold text-slate-800" data-i18n="lblNameGu">
+                    અરજદારનું પૂરું નામ (ગુજરાતીમાં) <span class="text-red-500">*</span>
+                  </label>
+                  <button type="button" onclick="window.gujKeyboard.openFor(document.querySelector('input[name=\'citizen_name_gu\']'))" 
+                          class="px-2.5 py-1 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg text-xs font-bold flex items-center gap-1 shadow-sm transition-colors border border-amber-300">
+                    <span>⌨️</span> <span>ગુજરાતી કીબોર્ડ</span>
+                  </button>
+                </div>
+                <input type="text" name="citizen_name_gu" required placeholder="દા.ત. રમેશકુમાર પ્રવિણચંદ્ર પરમાર" 
+                       class="w-full text-lg px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-blue-700 focus:outline-none">
+                <span class="text-xs text-blue-700 font-semibold block mt-1">
+                  ✨ અહીં લખતાં જ અંગ્રેજી નામ નીચે આપોઆપ આવી જશે.
+                </span>
+              </div>
+
+              <div class="relative">
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="text-base font-bold text-slate-800" data-i18n="lblNameEn">
+                    અરજદારનું પૂરું નામ (અંગ્રેજીમાં - Auto Sync) <span class="text-red-500">*</span>
+                  </label>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
+                    <span>⚡</span> <span>Auto English</span>
+                  </span>
+                </div>
+                <input type="text" name="citizen_name_en" required placeholder="e.g. Rameshkumar Pravinchandra Parmar" 
+                       class="w-full text-lg px-4 py-3 bg-slate-50 border-2 border-slate-300 rounded-xl focus:bg-white focus:border-blue-700 focus:outline-none transition-colors">
+                <span class="text-xs text-slate-500 block mt-1">
+                  આ નામ આપમેળે ભરાશે (જરૂર હોય તો ફેરફાર કરી શકો છો).
+                </span>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="text-base font-bold text-slate-800" data-i18n="lblMobile">
+                    સક્રિય ૧૦-અંકનો મોબાઈલ નંબર <span class="text-red-500">*</span>
+                  </label>
+                </div>
+
+                <!-- Indian Mobile Number Input with +91 Prefix -->
+                <div class="relative flex items-center shadow-sm rounded-xl">
+                  <div class="flex items-center gap-1.5 px-3.5 py-3 bg-slate-100 border-2 border-r-0 border-slate-300 rounded-l-xl text-slate-700 font-bold text-base select-none">
+                    <span class="text-lg">🇮🇳</span>
+                    <span>+91</span>
+                  </div>
+                  <input type="tel" id="kioskMobileInput" name="mobile" maxlength="10" pattern="[6-9][0-9]{9}" required 
+                         placeholder="9825012345" 
+                         class="w-full text-lg px-4 py-3 bg-white border-2 border-slate-300 rounded-r-xl focus:border-blue-700 focus:outline-none font-semibold text-slate-900 transition-colors">
+                </div>
+
+                <!-- Field Helper / Error Notice -->
+                <div id="mobileFieldFeedback" class="text-xs mt-1.5 font-medium text-slate-500">
+                  <span id="mobileHelpText">📱 અરજીની સ્થિતિ અને SMS એલર્ટ માટે ૧૦-અંકનો સક્રિય મોબાઈલ નંબર દાખલ કરો.</span>
+                  <span id="mobileErrorText" class="hidden text-red-600 font-bold"></span>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-base font-bold text-slate-800 mb-1.5" data-i18n="lblAadhaar">
+                  ૧૨-અંકનો આધાર કાર્ડ નંબર <span class="text-red-500">*</span>
+                </label>
+                <input type="password" name="aadhaar" maxlength="12" pattern="[0-9]{12}" required placeholder="•••• •••• ••••" 
+                       class="w-full text-lg px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-blue-700 focus:outline-none tracking-widest">
+                <span class="text-xs text-slate-500">🔒 આધાર નંબર સુરક્ષિત રીતે એન્ક્રિપ્ટ અને માસ્ક થશે.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service Specific Dynamic Fields -->
+          <div>
+            <h3 class="text-xl font-black text-slate-900 border-b pb-2 flex items-center gap-2" data-i18n="secServiceFields">
+              <span>✍️</span> સેવા માટે સુધારવાની વિગતો
+            </h3>
+            <div id="dynamicServiceFields" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+              <!-- Injected by kiosk.js based on service configuration -->
+            </div>
+          </div>
+
+          <!-- MULTIPLE DOCUMENTS MANAGEMENT, SCANNING, PREVIEW & VALIDATION SECTION -->
+          <div id="multiDocManagementSection" class="p-6 bg-slate-50/80 rounded-2xl border-2 border-slate-300 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+              <div>
+                <h3 class="text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2" data-i18n="docPanelTitle">
+                  <span>📑</span> ૩. બહુવિધ દસ્તાવેજ અપલોડ, સ્કેનિંગ અને વ્યવસ્થાપન
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-0.5" data-i18n="docPanelSubtitle">
+                  અરજી માટે જરૂરી તમામ દસ્તાવેજો અપલોડ કરો અથવા કિઓસ્ક કેમેરાથી સ્કેન કરો.
+                </p>
+              </div>
+              <!-- Document Counter Badge & Status -->
+              <div class="flex items-center gap-2 self-start sm:self-auto">
+                <span id="docCounterBadge" class="px-3.5 py-1.5 rounded-full text-xs font-black bg-blue-100 text-blue-900 border border-blue-300 shadow-sm flex items-center gap-1.5">
+                  <span>📊</span>
+                  <span id="docCounterText">0 / 0 જરૂરી દસ્તાવેજ અપલોડ થયેલ</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Dynamic Progress Bar -->
+            <div>
+              <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1.5">
+                <span id="docProgressStatusLabel" class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                  <span>દસ્તાવેજ પ્રગતિ (Document Progress)</span>
+                </span>
+                <span id="docProgressPercentText" class="font-mono text-blue-900 font-black">0%</span>
+              </div>
+              <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden shadow-inner">
+                <div id="docProgressBarFill" class="h-full bg-gradient-to-r from-blue-600 via-indigo-600 to-emerald-600 rounded-full transition-all duration-500" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <!-- Missing Required Documents Warning Banner -->
+            <div id="missingDocsAlertBanner" class="hidden p-4 rounded-xl border-2 border-amber-300 bg-amber-50 text-amber-950 text-xs sm:text-sm font-semibold space-y-1 shadow-sm">
+              <div class="flex items-center gap-2 font-bold text-amber-900">
+                <span>⚠️</span>
+                <span data-i18n="missingRequiredDocsWarning">અરજી સબમિટ કરવા માટે નીચે દર્શાવેલ ફરજિયાત દસ્તાવેજો અપલોડ કરવા અનિવાર્ય છે:</span>
+              </div>
+              <ul id="missingDocsListUl" class="list-disc list-inside font-bold text-amber-800 pl-4 space-y-0.5">
+                <!-- Injected dynamically -->
+              </ul>
+            </div>
+
+            <!-- Upload & Camera Scanner Action Hub -->
+            <div class="bg-white p-5 rounded-2xl border-2 border-slate-200 shadow-sm space-y-4">
+              <!-- Category Selector Bar -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="w-full sm:w-2/3">
+                  <label for="docCategorySelect" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1" data-i18n="lblSelectCategory">
+                    દસ્તાવેજની શ્રેણી પસંદ કરો (Select Category):
+                  </label>
+                  <select id="docCategorySelect" class="w-full px-3.5 py-2.5 bg-slate-50 border-2 border-slate-300 rounded-xl text-sm font-bold text-slate-900 focus:border-blue-700 focus:bg-white focus:outline-none transition-colors">
+                    <option value="identity_proof">🪪 ઓળખનો માન્ય પુરાવો (POI - ચૂંટણી કાર્ડ / પાન / પાસપોર્ટ)</option>
+                    <option value="address_proof">🏠 સરનામાનો માન્ય પુરાવો (POA - લાઇટ બિલ / વેરા પહોંચ / ભાડા કરાર)</option>
+                    <option value="income_cert">💰 આવકનું પ્રમાણપત્ર / આવકનો પુરાવો (તલાટી રિપોર્ટ)</option>
+                    <option value="caste_cert">📜 જાતિનું પ્રમાણપત્ર (Caste Certificate / પેઢીનામું)</option>
+                    <option value="birth_cert">👶 જન્મ પ્રમાણપત્ર (Birth Certificate)</option>
+                    <option value="school_lc">🏫 શાળા છોડ્યાનું પ્રમાણપત્ર (School LC)</option>
+                    <option value="photo">👤 પાસપોર્ટ સાઇઝનો તાજો ફોટો</option>
+                    <option value="signature">✍️ સહી / અંગૂઠાનું નિશાન</option>
+                    <option value="bank_passbook">🏦 બેંક પાસબુક (પ્રથમ પાનું / સિક્કા સાથે)</option>
+                    <option value="other">📑 અન્ય સહાયક દસ્તાવેજ / સોગંદનામું</option>
+                  </select>
+                </div>
+                <div class="w-full sm:w-1/3 flex sm:justify-end">
+                  <button type="button" onclick="openMultiPageScannerModal()" 
+                          class="w-full sm:w-auto px-5 py-2.5 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded-xl text-sm shadow-md transition-all flex items-center justify-center gap-2">
+                    <span>📸</span>
+                    <span data-i18n="btnScanDocument">દસ્તાવેજ સ્કેન કરો (Scan)</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Drag & Drop Upload Zone -->
+              <div id="dragDropUploadZone" 
+                   ondragover="handleDocDragOver(event)" 
+                   ondragleave="handleDocDragLeave(event)" 
+                   ondrop="handleDocDrop(event)"
+                   class="p-6 sm:p-8 border-2 border-dashed border-blue-300 rounded-2xl bg-blue-50/40 hover:bg-blue-50 hover:border-blue-500 text-center transition-all cursor-pointer select-none">
+                <input type="file" id="multiDocFileInput" multiple accept=".pdf,.jpg,.jpeg,.png" class="hidden" onchange="handleMultipleFilesSelected(this.files)">
+                <div class="text-4xl mb-2">📁</div>
+                <p class="text-sm font-bold text-slate-800" data-i18n="dragDropText">
+                  અહીં ફાઇલો ખેંચીને મૂકો (Drag & Drop) અથવા નીચે બટન પર ક્લિક કરો
+                </p>
+                <div class="mt-3 flex flex-wrap items-center justify-center gap-3">
+                  <button type="button" onclick="document.getElementById('multiDocFileInput').click()" 
+                          class="px-6 py-2.5 bg-blue-800 hover:bg-blue-700 text-white font-bold rounded-xl text-sm shadow-md transition-all flex items-center gap-2">
+                    <span>📂</span>
+                    <span data-i18n="btnBrowseFiles">ફાઇલો પસંદ કરો (Browse Files)</span>
+                  </button>
+                  <button type="button" onclick="openMultiPageScannerModal()" 
+                          class="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-xl text-sm shadow-md transition-all flex items-center gap-2">
+                    <span>📷</span>
+                    <span>કિઓસ્ક કેમેરા સ્કેનર</span>
+                  </button>
+                </div>
+                <p class="text-xs text-slate-500 mt-3 font-medium" data-i18n="supportedFormatsNotice">
+                  સ્વીકાર્ય ફોર્મેટ: PDF, JPG, JPEG, PNG (મહત્તમ 10MB પ્રતિ ફાઇલ)
+                </p>
+              </div>
+
+              <!-- Upload Progress Indicator Bar -->
+              <div id="docUploadProgressBox" class="hidden p-3 bg-blue-50 rounded-xl border border-blue-200">
+                <div class="flex items-center justify-between text-xs font-bold text-blue-900 mb-1">
+                  <span id="docUploadProgressStatus" data-i18n="uploadingFiles">ફાઇલ અપલોડ થઈ રહી છે... કૃપા કરીને પ્રતીક્ષા કરો.</span>
+                  <span id="docUploadProgressPercent">0%</span>
+                </div>
+                <div class="w-full h-2 bg-blue-200 rounded-full overflow-hidden">
+                  <div id="docUploadProgressInnerBar" class="h-full bg-blue-700 rounded-full transition-all duration-200" style="width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Document Filters Pills -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1">
+                <span>🔍</span>
+                <span>ફિલ્ટર (Filters):</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5" id="docFilterButtonsGroup">
+                <button type="button" onclick="filterDocumentCards('all')" class="doc-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-800 text-white shadow-sm border border-slate-300" data-filter="all">
+                  બધા (<span id="filterCountAll">0</span>)
+                </button>
+                <button type="button" onclick="filterDocumentCards('required')" class="doc-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 hover:bg-slate-100 border border-slate-300" data-filter="required">
+                  ફરજિયાત (<span id="filterCountRequired">0</span>)
+                </button>
+                <button type="button" onclick="filterDocumentCards('uploaded')" class="doc-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 hover:bg-slate-100 border border-slate-300" data-filter="uploaded">
+                  અપલોડ થયેલ (<span id="filterCountUploaded">0</span>)
+                </button>
+                <button type="button" onclick="filterDocumentCards('missing')" class="doc-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 hover:bg-slate-100 border border-slate-300" data-filter="missing">
+                  ખૂટે છે (<span id="filterCountMissing">0</span>)
+                </button>
+                <button type="button" onclick="filterDocumentCards('under_review')" class="doc-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 hover:bg-slate-100 border border-slate-300" data-filter="under_review">
+                  ચકાસણી હેઠળ (<span id="filterCountReview">0</span>)
+                </button>
+                <button type="button" onclick="filterDocumentCards('verified')" class="doc-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 hover:bg-slate-100 border border-slate-300" data-filter="verified">
+                  ચકાસાયેલ (<span id="filterCountVerified">0</span>)
+                </button>
+              </div>
+            </div>
+
+            <!-- Documents Cards Grid -->
+            <div id="documentsCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Dynamically rendered by kiosk.js -->
+              <div id="noDocsPlaceholder" class="col-span-full p-8 text-center bg-white rounded-2xl border-2 border-dashed border-slate-200 text-slate-500">
+                <div class="text-3xl mb-2">📄</div>
+                <div class="font-bold text-slate-700 text-sm">હજુ સુધી કોઈ દસ્તાવેજ અપલોડ અથવા સ્કેન કર્યો નથી</div>
+                <div class="text-xs text-slate-400 mt-1">ઉપરના બટનથી ફાઇલો પસંદ કરો અથવા કિઓસ્ક કેમેરાથી સ્કેન કરો.</div>
+              </div>
+            </div>
+
+            <!-- Hidden Draft Session ID Input -->
+            <input type="hidden" id="kioskDraftSessionIdInput" name="draft_session_id" value="">
+          </div>
+
+          <!-- PAYMENT & SERVICE CHARGES SECTION (Menu Item 3: Form and Scanning) -->
+          <div id="paymentSectionBlock" class="p-6 sm:p-7 bg-gradient-to-br from-slate-50 via-white to-blue-50/40 rounded-2xl border-2 border-blue-200/90 shadow-md space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-blue-100 gap-2">
+              <div>
+                <h3 class="text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2" data-i18n="secPaymentTitle">
+                  <span>💳</span> ચુકવણી અને સેવા શુલ્ક (Payment & Service Charges)
+                </h3>
+                <p class="text-xs text-slate-600 mt-0.5" data-i18n="secPaymentSubtitle">
+                  સરકાર માન્ય પારદર્શક શુલ્ક ગણતરી અને ડિજિટલ રસીદ સુવિધા
+                </p>
+              </div>
+              <div id="paymentStatusBadge" class="self-start sm:self-auto px-3.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 flex items-center gap-1.5 shadow-sm">
+                <span id="paymentStatusDot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                <span id="paymentStatusLabel" data-i18n="statusPending">ચુકવણી બાકી (Pending)</span>
+              </div>
+            </div>
+
+            <!-- Citizen & Service Reference Summary -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-700">
+              <div>
+                <span class="text-slate-400 font-bold block" data-i18n="lblServiceRef">સેવા સંદર્ભ:</span>
+                <span id="paySummaryService" class="font-bold text-slate-900 text-sm">-</span>
+              </div>
+              <div>
+                <span class="text-slate-400 font-bold block" data-i18n="lblApplicant">અરજદારનું નામ:</span>
+                <span id="paySummaryApplicant" class="font-bold text-slate-900 text-sm">-</span>
+              </div>
+              <div>
+                <span class="text-slate-400 font-bold block" data-i18n="lblRefId">ઓર્ડર / સંદર્ભ આઈડી:</span>
+                <span id="paySummaryOrderId" class="font-mono font-bold text-blue-900 text-sm">-- નવો ઓર્ડર --</span>
+              </div>
+            </div>
+
+            <!-- Optional Services / Add-on Toggles -->
+            <div class="p-4 bg-blue-50/70 rounded-xl border border-blue-200/80 space-y-2">
+              <div class="text-xs font-bold uppercase text-blue-900 tracking-wider mb-2">વધારાની સુવિધાઓ (Optional Kiosk Services):</div>
+              <label class="flex items-center gap-2.5 text-sm text-slate-800 font-semibold cursor-pointer select-none">
+                <input type="checkbox" id="chkDocScan" checked onchange="recalculateKioskFee()" class="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500">
+                <span>દસ્તાવેજ હાઈ-રિઝોલ્યુશન સ્કેનિંગ અને ડિજિટલ અપલોડ (+₹10)</span>
+              </label>
+              <label class="flex items-center gap-2.5 text-sm text-slate-800 font-semibold cursor-pointer select-none">
+                <input type="checkbox" id="chkPhysicalPrint" onchange="recalculateKioskFee()" class="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500">
+                <span>ભૌતિક રંગીન પ્રિન્ટેડ પાવતી / કાગળ નકલ સુવિધા (+₹5)</span>
+              </label>
+            </div>
+
+            <!-- Itemized Fee Breakdown Table -->
+            <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-100 text-slate-700 text-xs font-bold uppercase border-b border-slate-200">
+                  <tr>
+                    <th class="py-2.5 px-4" data-i18n="thDescription">વિગત (Charge Description)</th>
+                    <th class="py-2.5 px-4 text-right" data-i18n="thAmount">રકમ (Amount ₹)</th>
+                  </tr>
+                </thead>
+                <tbody id="paymentItemizedTbody" class="divide-y divide-slate-100">
+                  <tr>
+                    <td class="py-2.5 px-4 text-slate-800 font-medium">સરકારી સેવા શુલ્ક (નિયત ફી)</td>
+                    <td class="py-2.5 px-4 text-right font-bold text-slate-900 font-mono">₹ 0.00</td>
+                  </tr>
+                </tbody>
+                <tfoot class="bg-gradient-to-r from-blue-900 to-indigo-950 text-white font-black text-base border-t border-blue-950">
+                  <tr>
+                    <td class="py-3 px-4" data-i18n="thTotalPayable">કુલ ચૂકવવાપાત્ર રકમ (Total Payable):</td>
+                    <td id="payTotalAmountDisplay" class="py-3 px-4 text-right text-amber-300 text-xl font-mono font-black">₹0.00</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+            <!-- Payment Method Selection Grid -->
+            <div id="paymentMethodsSelectionBox">
+              <div class="text-xs font-bold uppercase text-slate-700 tracking-wider mb-2" data-i18n="lblSelectPayMethod">
+                ચુકવણી પદ્ધતિ પસંદ કરો (Select Payment Method):
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center text-xs font-bold">
+                <label class="pay-method-card flex flex-col items-center justify-center p-3 rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-900 cursor-pointer transition-all shadow-sm">
+                  <input type="radio" name="payMethodOption" value="upi_qr" checked onchange="onPaymentMethodChanged(this.value)" class="sr-only">
+                  <span class="text-2xl mb-1">📱</span>
+                  <span>UPI / QR Code</span>
+                </label>
+                <label class="pay-method-card flex flex-col items-center justify-center p-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-slate-300 cursor-pointer transition-all">
+                  <input type="radio" name="payMethodOption" value="card" onchange="onPaymentMethodChanged(this.value)" class="sr-only">
+                  <span class="text-2xl mb-1">💳</span>
+                  <span>ડેબિટ / ક્રેડિટ કાર્ડ</span>
+                </label>
+                <label class="pay-method-card flex flex-col items-center justify-center p-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-slate-300 cursor-pointer transition-all">
+                  <input type="radio" name="payMethodOption" value="netbanking" onchange="onPaymentMethodChanged(this.value)" class="sr-only">
+                  <span class="text-2xl mb-1">🏛️</span>
+                  <span>નેટ બેંકિંગ</span>
+                </label>
+                <label class="pay-method-card flex flex-col items-center justify-center p-3 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-slate-300 cursor-pointer transition-all">
+                  <input type="radio" name="payMethodOption" value="kiosk_cash" onchange="onPaymentMethodChanged(this.value)" class="sr-only">
+                  <span class="text-2xl mb-1">🪙</span>
+                  <span>કાઉન્ટર કેશ / સુવિધા</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Payment Security Notice & Quick Action -->
+            <div id="paymentActionNotice" class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-200/80">
+              <div class="text-xs text-slate-500 flex items-center gap-1.5">
+                <span>🔒</span>
+                <span>૨૫૬-બીટ SSL સુરક્ષિત ગેટવે (Aadhaar Act & RBI Compliant)</span>
+              </div>
+              <button type="button" id="btnPayNowInline" onclick="initiatePaymentFlow()" 
+                      class="w-full sm:w-auto px-5 py-2.5 bg-blue-800 hover:bg-blue-700 text-white font-bold rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                <span>💳</span>
+                <span id="btnPayNowInlineText" data-i18n="btnPayNow">હમણાં ચૂકવો</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Hidden Payment Reference Inputs -->
+          <input type="hidden" id="paymentOrderIdInput" name="payment_order_id" value="">
+          <input type="hidden" id="paymentOrderRefInput" name="payment_order_ref" value="">
+          <input type="hidden" id="paymentReceiptNoInput" name="payment_receipt_no" value="">
+
+          <!-- Submit Button -->
+          <div class="pt-4 border-t border-slate-200">
+            <button type="submit" id="btnSubmitForm" class="w-full py-4 bg-gradient-to-r from-emerald-600 to-green-700 hover:from-emerald-700 hover:to-green-800 text-white font-black text-xl rounded-2xl shadow-xl transition-all flex items-center justify-center gap-2" data-i18n="btnPayAndSubmit">
+              <span>✓</span>
+              <span id="btnSubmitFormText">ચુકવણી કરો અને અરજી જમા કરો ✓</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- STEP 4: INSTANT ACKNOWLEDGEMENT & URN SLIP -->
+    <section id="stepSection4" class="hidden max-w-3xl mx-auto">
+      <div class="bg-white rounded-2xl border-2 border-emerald-500 shadow-2xl overflow-hidden receipt-box">
+        <!-- Receipt Top Header -->
+        <div class="bg-gradient-to-r from-emerald-700 to-green-800 text-white p-6 text-center">
+          <div class="w-16 h-16 bg-white text-emerald-800 rounded-full mx-auto flex items-center justify-center text-3xl font-black shadow-md mb-2">
+            ✓
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black" data-i18n="step4Title">
+            અરજી સફળ! સ્વીકૃતિ પાવતી
+          </h2>
+          <p class="text-emerald-100 text-sm mt-1" data-i18n="step4Subtitle">
+            તમારી અરજી તાલુકા સેવા સદન ખાતે સફળતાપૂર્વક નોંધાઈ ગઈ છે.
+          </p>
+        </div>
+
+        <!-- Receipt Body Details -->
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- Token & URN Highlight Box -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-emerald-50 p-6 rounded-2xl border-2 border-emerald-200 text-center">
+            <div>
+              <div class="text-xs uppercase font-bold text-emerald-800" data-i18n="tokenLabel">દૈનિક ટોકન નંબર</div>
+              <div id="ackToken" class="text-3xl sm:text-4xl font-black text-emerald-950 mt-1">T-000</div>
+            </div>
+            <div>
+              <div class="text-xs uppercase font-bold text-emerald-800" data-i18n="urnLabel">અરજી સંદર્ભ નંબર (URN)</div>
+              <div id="ackUrn" class="text-xl sm:text-2xl font-mono font-black text-blue-900 mt-1">GUJ-TSS-2026-000000</div>
+            </div>
+          </div>
+
+          <!-- Citizen & Service Information -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm bg-slate-50 p-5 rounded-xl border border-slate-200">
+            <div><span class="text-slate-500 font-semibold" data-i18n="citizenName">અરજદારનું નામ:</span> <span id="ackCitizenName" class="font-bold text-slate-900 block text-base">-</span></div>
+            <div><span class="text-slate-500 font-semibold" data-i18n="serviceName">સેવાનું નામ:</span> <span id="ackService" class="font-bold text-slate-900 block text-base">-</span></div>
+            <div><span class="text-slate-500 font-semibold">મોબાઈલ નંબર:</span> <span id="ackMobile" class="font-bold text-slate-900 block">-</span></div>
+            <div><span class="text-slate-500 font-semibold">આધાર નંબર:</span> <span id="ackAadhaar" class="font-bold text-slate-900 block">-</span></div>
+            <div><span class="text-slate-500 font-semibold">કચેરી:</span> <span id="ackOffice" class="font-bold text-slate-900 block">-</span></div>
+            <div><span class="text-slate-500 font-semibold">તારીખ & સમય:</span> <span id="ackDate" class="font-bold text-slate-900 block">-</span></div>
+            <div><span class="text-slate-500 font-semibold">ચુકવેલ શુલ્ક (Paid Fee):</span> <span id="ackFee" class="font-bold text-emerald-700 block text-base">-</span></div>
+            <div><span class="text-slate-500 font-semibold">ચુકવણી રસીદ નં:</span> <span id="ackReceiptNo" class="font-mono font-bold text-blue-800 block text-base">-</span></div>
+            <div><span class="text-slate-500 font-semibold">ચુકવણી સ્થિતિ:</span> <span id="ackPayStatus" class="font-bold text-emerald-700 block text-base">ચુકવાયેલ (Paid ✓)</span></div>
+            <div><span class="text-slate-500 font-semibold" data-i18n="estDate">અપેક્ષિત નિકાલ તારીખ:</span> <span id="ackEstDate" class="font-bold text-blue-800 block text-base">-</span></div>
+          </div>
+
+          <!-- Barcode & QR Code Section -->
+          <div class="flex flex-col sm:flex-row items-center justify-around gap-6 pt-4 border-t border-slate-200 text-center">
+            <div>
+              <canvas id="ackQrCanvas" class="border border-slate-300 rounded-lg p-2 bg-white shadow-sm mx-auto"></canvas>
+              <div class="text-xs text-slate-500 mt-1">ટ્રેકિંગ માટે QR કોડ સ્કેન કરો</div>
+            </div>
+            <div>
+              <canvas id="ackBarcodeCanvas" class="border border-slate-300 rounded-lg p-2 bg-white shadow-sm mx-auto"></canvas>
+              <div class="text-xs text-slate-500 mt-1">કાઉન્ટર બારકોડ સ્કેનર</div>
+            </div>
+          </div>
+
+          <!-- Print & Action Buttons (Hidden when printing) -->
+          <div class="no-print pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+            <button onclick="resetKiosk()" class="px-5 py-3 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl font-bold text-base transition-all" data-i18n="btnNewApp">
+              + નવી અરજી કરો
+            </button>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="openPaymentReceiptModal()" class="px-5 py-3 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl font-bold text-base shadow-md transition-all flex items-center gap-2" data-i18n="btnViewReceipt">
+                <span>🧾</span>
+                <span>સત્તાવાર ચુકવણી રસીદ</span>
+              </button>
+              <button onclick="printSlip()" class="px-5 py-3 bg-amber-600 hover:bg-amber-500 text-white rounded-xl font-bold text-base shadow-md transition-all flex items-center gap-2" data-i18n="btnPrintSlip">
+                <span>🖨️</span>
+                <span>થર્મલ સ્લિપ પ્રિન્ટ</span>
+              </button>
+              <button onclick="printA4()" class="px-6 py-3 bg-blue-800 hover:bg-blue-700 text-white rounded-xl font-bold text-base shadow-lg transition-all flex items-center gap-2" data-i18n="btnDownloadA4">
+                <span>📄</span>
+                <span>સંપૂર્ણ A4 પાવતી</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEDICATED PAYMENT GATEWAY & UPI QR MODAL -->
+    <div id="paymentGatewayModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+      <div class="relative bg-white rounded-3xl max-w-lg w-full shadow-2xl border-2 border-slate-200 overflow-hidden transform transition-all animate-in fade-in zoom-in duration-200">
+        <!-- Gujarat Government Tricolor Top Bar -->
+        <div class="gov-topbar"></div>
+
+        <!-- Modal Header -->
+        <div class="bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 p-6 text-white text-center relative">
+          <button type="button" onclick="closePaymentModal()" class="absolute top-4 right-4 text-white/80 hover:text-white p-2 rounded-full hover:bg-white/10 transition-colors" title="બંધ કરો">
+            <span class="text-xl leading-none">✕</span>
+          </button>
+          
+          <div class="w-14 h-14 bg-amber-500 text-white rounded-2xl mx-auto flex items-center justify-center text-2xl font-black shadow-lg mb-3 border-2 border-white/30">
+            💳
+          </div>
+          <h3 class="text-2xl font-black tracking-tight" data-i18n="payModalTitle">
+            સુરક્ષિત ડિજિટલ ચુકવણી (Secure Payment)
+          </h3>
+          <p class="text-blue-200 text-xs sm:text-sm mt-1 max-w-sm mx-auto" data-i18n="payModalSubtitle">
+            UPI, QR કોડ અથવા કાર્ડ દ્વારા સુરક્ષિત ચુકવણી પૂર્ણ કરો.
+          </p>
+        </div>
+
+        <!-- Modal Body Content -->
+        <div class="p-6 sm:p-8 space-y-5">
+          <!-- Total Payable Amount Highlight -->
+          <div class="p-4 bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-2xl text-center">
+            <div class="text-xs uppercase font-bold text-slate-500">કુલ ચૂકવવાપાત્ર રકમ (Payable Amount)</div>
+            <div id="modalPayAmount" class="text-4xl font-mono font-black text-blue-950 mt-1">₹ 0.00</div>
+            <div class="text-[11px] font-mono text-slate-500 mt-1">ઓર્ડર ID: <span id="modalOrderId" class="font-bold text-slate-800">order_...</span></div>
+          </div>
+
+          <!-- Dynamic UPI QR Code Display -->
+          <div id="upiQrSectionBox" class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 text-center space-y-3">
+            <div class="text-xs font-bold text-slate-700 flex items-center justify-center gap-1.5">
+              <span>📱</span>
+              <span>GPay, PhonePe, Paytm અથવા BHIM UPI થી સ્કેન કરો:</span>
+            </div>
+            
+            <div class="flex justify-center items-center">
+              <canvas id="upiQrCanvas" class="border-2 border-blue-600 rounded-xl p-2 bg-white shadow-md"></canvas>
+            </div>
+
+            <div class="text-xs font-mono font-bold text-slate-600 bg-white border border-slate-200 rounded-lg p-2 flex items-center justify-between">
+              <span>VPA: <span id="modalUpiVpa" class="text-blue-900 font-bold">smartseva.kiosk@sbi</span></span>
+              <button type="button" onclick="copyUpiVpa()" class="px-2 py-0.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded text-[11px] font-bold">કોપી</button>
+            </div>
+
+            <!-- Timer -->
+            <div class="flex items-center justify-center gap-1.5 text-xs text-amber-700 font-bold">
+              <span>⏱️</span>
+              <span>QR કોડ માન્યતા: <span id="modalPayTimer" class="font-mono text-blue-900 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">05:00</span></span>
+            </div>
+          </div>
+
+          <!-- Status / Notice Alert -->
+          <div id="modalPayAlert" class="hidden p-3.5 rounded-xl text-sm font-bold border transition-all"></div>
+
+          <!-- Gateway & Kiosk Action Buttons -->
+          <div class="space-y-2.5 pt-1">
+            <button type="button" id="btnVerifyPayStatus" onclick="checkCurrentPaymentStatus()" 
+                    class="w-full py-3.5 bg-gradient-to-r from-blue-700 to-indigo-800 hover:from-blue-800 hover:to-indigo-900 text-white font-black text-base rounded-2xl shadow-lg transition-all flex items-center justify-center gap-2">
+              <span id="btnVerifyPayStatusIcon">🔄</span>
+              <span id="btnVerifyPayStatusText" data-i18n="btnCheckPaymentStatus">ચુકવણી સ્થિતિ ચકાસો (Check Status)</span>
+            </button>
+
+            <!-- Test / Kiosk Simulator Button (Activates payment in test sandbox) -->
+            <button type="button" id="btnSimulatePaySuccess" onclick="simulateKioskPaymentCompletion()" 
+                    class="w-full py-3 bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-sm">
+              <span>✓</span>
+              <span>કિઓસ્ક ટેસ્ટ પેમેન્ટ સફળ કરો (Simulate Payment)</span>
+            </button>
+
+            <button type="button" onclick="closePaymentModal()" 
+                    class="w-full py-2 text-slate-500 hover:text-slate-800 font-bold text-xs text-center transition-colors">
+              પાછા જાઓ (રદ કરો)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEDICATED OFFICIAL GOVERNMENT PAYMENT RECEIPT MODAL -->
+    <div id="paymentReceiptModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+      <div class="relative bg-white rounded-3xl max-w-2xl w-full shadow-2xl border-2 border-slate-200 overflow-hidden transform transition-all animate-in fade-in zoom-in duration-200">
+        <!-- Top Gujarat Government Accent Bar -->
+        <div class="gov-topbar"></div>
+
+        <!-- Receipt Modal Header -->
+        <div class="bg-gradient-to-r from-emerald-800 via-green-800 to-teal-900 p-6 text-white text-center relative">
+          <button type="button" onclick="closePaymentReceiptModal()" class="absolute top-4 right-4 text-white/80 hover:text-white p-2 rounded-full hover:bg-white/10 transition-colors" title="બંધ કરો">
+            <span class="text-xl leading-none">✕</span>
+          </button>
+          <div class="w-14 h-14 bg-white text-emerald-800 rounded-2xl mx-auto flex items-center justify-center text-3xl font-black shadow-md mb-2">
+            🧾
+          </div>
+          <h3 class="text-2xl font-black">સત્તાવાર ચુકવણી રસીદ (Official Payment Receipt)</h3>
+          <p class="text-emerald-100 text-xs sm:text-sm mt-0.5">તાલુકા સેવા સદન - મહેસૂલ & નાગરિક ડિજિટલ સેવા કેન્દ્ર</p>
+        </div>
+
+        <!-- Receipt Modal Body -->
+        <div class="p-6 sm:p-8 space-y-5 text-sm" id="receiptPrintArea">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-200 text-xs">
+            <div>
+              <span class="text-slate-500 font-bold">રસીદ નંબર:</span>
+              <span id="rcpModalReceiptNo" class="font-mono font-black text-blue-900 text-sm ml-1">RCP-2026-000000</span>
+            </div>
+            <div>
+              <span class="text-slate-500 font-bold">તારીખ:</span>
+              <span id="rcpModalDate" class="font-bold text-slate-800 ml-1">-</span>
+            </div>
+          </div>
+
+          <!-- Meta Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
+            <div><span class="text-slate-500 font-bold">અરજદારનું નામ:</span> <span id="rcpModalCitizenName" class="font-bold text-slate-900 block text-sm">-</span></div>
+            <div><span class="text-slate-500 font-bold">સેવાનું નામ:</span> <span id="rcpModalServiceName" class="font-bold text-slate-900 block text-sm">-</span></div>
+            <div><span class="text-slate-500 font-bold">અરજી સંદર્ભ URN:</span> <span id="rcpModalUrn" class="font-mono font-bold text-blue-900 block text-sm">-</span></div>
+            <div><span class="text-slate-500 font-bold">ટોકન નંબર:</span> <span id="rcpModalTokenNo" class="font-bold text-emerald-800 block text-sm">-</span></div>
+            <div><span class="text-slate-500 font-bold">પેમેન્ટ ID / Txn Ref:</span> <span id="rcpModalPaymentId" class="font-mono font-bold text-slate-700 block">-</span></div>
+            <div><span class="text-slate-500 font-bold">ચુકવણી સ્થિતિ:</span> <span id="rcpModalStatus" class="font-bold text-emerald-700 block">ચુકવાયેલ (Paid ✓)</span></div>
+          </div>
+
+          <!-- Line Items Table -->
+          <div class="border border-slate-200 rounded-xl overflow-hidden">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-100 font-bold uppercase text-slate-700 border-b border-slate-200">
+                <tr>
+                  <th class="py-2.5 px-3">શુલ્ક વિગત (Fee Item)</th>
+                  <th class="py-2.5 px-3 text-right">રકમ (₹)</th>
+                </tr>
+              </thead>
+              <tbody id="rcpModalLineItemsTbody" class="divide-y divide-slate-100">
+                <!-- Dynamically filled -->
+              </tbody>
+              <tfoot class="bg-slate-900 text-white font-black text-sm">
+                <tr>
+                  <td class="py-2.5 px-3">કુલ ચુકવેલ રકમ (Total Paid):</td>
+                  <td id="rcpModalTotalDisplay" class="py-2.5 px-3 text-right font-mono text-emerald-400 text-base">₹ 0.00</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <!-- Official Verification Footer -->
+          <div class="text-[11px] text-slate-500 text-center border-t border-slate-200 pt-3">
+            <p class="font-bold text-slate-700">આ કોમ્પ્યુટર જનરેટેડ સત્તાવાર રસીદ છે. કોઈ સહીની આવશ્યકતા નથી.</p>
+            <p>Digital Gujarat Citizen Portal | હેલ્પલાઇન: 1800-233-5500</p>
+          </div>
+
+          <!-- Receipt Action Buttons -->
+          <div class="no-print pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200">
+            <button type="button" onclick="closePaymentReceiptModal()" class="px-4 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold rounded-xl text-xs transition-colors">
+              પાછા જાઓ
+            </button>
+            <div class="flex gap-2">
+              <button type="button" onclick="window.print()" class="px-5 py-2.5 bg-blue-800 hover:bg-blue-700 text-white font-bold rounded-xl text-xs shadow-md transition-all flex items-center gap-1.5">
+                <span>🖨️</span>
+                <span>રસીદ પ્રિન્ટ કરો</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEDICATED MULTI-PAGE KIOSK CAMERA SCANNER MODAL -->
+    <div id="kioskScannerModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
+      <div class="relative bg-slate-900 rounded-3xl max-w-4xl w-full text-white shadow-2xl border-2 border-slate-700 overflow-hidden transform transition-all animate-in fade-in zoom-in duration-200">
+        <!-- Gujarat Government Accent Bar -->
+        <div class="gov-topbar"></div>
+
+        <!-- Scanner Modal Header -->
+        <div class="p-4 sm:p-5 bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 flex items-center justify-between border-b border-slate-800">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl font-black border border-amber-500/30">
+              📸
+            </div>
+            <div>
+              <h3 class="text-lg sm:text-xl font-black" data-i18n="scanModalTitle">કિઓસ્ક બહુવિધ-પાના કેમેરા સ્કેનર</h3>
+              <p class="text-xs text-slate-400" data-i18n="scanModalSubtitle">દસ્તાવેજના પાના એક પછી એક કેમેરા સામે રાખી ફોટો પાડો અને સંયુક્ત PDF બનાવો.</p>
+            </div>
+          </div>
+          <button type="button" onclick="closeMultiPageScannerModal()" class="text-slate-400 hover:text-white p-2 rounded-xl hover:bg-slate-800 transition-colors" title="બંધ કરો">
+            <span class="text-2xl leading-none">✕</span>
+          </button>
+        </div>
+
+        <!-- Scanner Viewport Area -->
+        <div class="p-4 sm:p-6 space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- Left 2 Cols: Live Camera Stream & Overlay -->
+            <div class="lg:col-span-2 space-y-3">
+              <div class="relative bg-black rounded-2xl overflow-hidden aspect-[4/3] flex items-center justify-center border-2 border-slate-800 shadow-inner group">
+                <video id="scannerWebcamVideo" class="w-full h-full object-cover" autoplay playsinline></video>
+                
+                <!-- Document Alignment Guide Frame -->
+                <div class="pointer-events-none absolute inset-6 border-2 border-dashed border-emerald-400/70 rounded-xl flex items-center justify-center">
+                  <span class="text-[11px] font-bold tracking-wider text-emerald-300 bg-slate-950/70 px-3 py-1 rounded-full uppercase backdrop-blur-sm">
+                    દસ્તાવેજ અહીં ગોઠવો (Align Document Frame)
+                  </span>
+                </div>
+
+                <!-- Camera Offline Placeholder -->
+                <div id="scannerCameraOfflineBox" class="hidden absolute inset-0 bg-slate-950 flex flex-col items-center justify-center p-6 text-center">
+                  <div class="text-4xl mb-2">📷</div>
+                  <p class="text-sm font-bold text-slate-300">કેમેરા બંધ છે અથવા પરવાનગી નકારી છે</p>
+                  <button type="button" onclick="initScannerCamera()" class="mt-3 px-5 py-2 bg-blue-700 hover:bg-blue-600 text-white font-bold rounded-xl text-xs shadow">
+                    કેમેરા ફરી શરૂ કરો
+                  </button>
+                </div>
+              </div>
+
+              <!-- Camera Capture & Filter Toolbar -->
+              <div class="flex flex-wrap items-center justify-between gap-2 p-3 bg-slate-800/80 rounded-xl border border-slate-700">
+                <!-- Filter Enhancement Switches -->
+                <div class="flex items-center gap-1.5 text-xs font-bold">
+                  <span class="text-slate-400 text-[11px] uppercase tracking-wider mr-1">ફિલ્ટર:</span>
+                  <button type="button" onclick="setScannerFilter('color')" id="filterBtnColor" class="px-2.5 py-1 rounded-lg text-xs bg-blue-700 text-white shadow-sm">
+                    રંગીન
+                  </button>
+                  <button type="button" onclick="setScannerFilter('contrast')" id="filterBtnContrast" class="px-2.5 py-1 rounded-lg text-xs bg-slate-700 text-slate-300 hover:bg-slate-600">
+                    હાઈ-કોન્ટ્રાસ્ટ
+                  </button>
+                  <button type="button" onclick="setScannerFilter('grayscale')" id="filterBtnGray" class="px-2.5 py-1 rounded-lg text-xs bg-slate-700 text-slate-300 hover:bg-slate-600">
+                    ગ્રેસ્કેલ (B&W)
+                  </button>
+                </div>
+
+                <!-- Capture Button -->
+                <button type="button" onclick="captureScannerPage()" 
+                        class="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-black text-sm rounded-xl shadow-lg transition-all flex items-center gap-2">
+                  <span>📸</span>
+                  <span data-i18n="btnCapturePage">પાનું કેપ્ચર કરો</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Col: Captured Pages Strip & Controls -->
+            <div class="space-y-3 bg-slate-800/60 p-4 rounded-2xl border border-slate-700 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between pb-2 border-b border-slate-700 mb-3">
+                  <div class="text-xs font-black uppercase text-amber-400 tracking-wider flex items-center gap-1.5">
+                    <span>📑</span>
+                    <span data-i18n="pagesCapturedBadge">સ્કેન કરેલ પાના:</span>
+                  </div>
+                  <span id="scannedPagesCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-black bg-blue-900 text-blue-200 border border-blue-700">
+                    0 પાના
+                  </span>
+                </div>
+
+                <!-- Thumbnails Strip Container -->
+                <div id="scannedPagesThumbnailsContainer" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+                  <div id="noPagesCapturedPrompt" class="p-6 text-center text-slate-500 text-xs italic">
+                    હજુ સુધી કોઈ પાનું કેપ્ચર કર્યું નથી. "પાનું કેપ્ચર કરો" બટન દબાવો.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Scanner Action Buttons -->
+              <div class="space-y-2 pt-3 border-t border-slate-700">
+                <button type="button" id="btnSaveCombinedPdf" onclick="saveCombinedScannedPdf()" disabled
+                        class="w-full py-3 bg-gradient-to-r from-blue-700 to-indigo-800 hover:from-blue-600 hover:to-indigo-700 text-white font-black text-sm rounded-xl shadow-lg opacity-50 cursor-not-allowed transition-all flex items-center justify-center gap-2">
+                  <span>📄</span>
+                  <span data-i18n="btnCombineAndSave">સંયુક્ત PDF બનાવો & સાચવો</span>
+                </button>
+                <button type="button" id="btnDownloadScannedPdf" onclick="downloadCurrentScannedPdf()" disabled
+                        class="w-full py-2 bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold text-xs rounded-xl opacity-50 cursor-not-allowed transition-all flex items-center justify-center gap-1.5">
+                  <span>📥</span>
+                  <span data-i18n="btnDownloadScanned">સ્કેન કરેલ PDF ડાઉનલોડ કરો</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Physical Scanner Hardware Notice & Local Service Integration -->
+          <div class="p-3 bg-slate-800/40 rounded-xl border border-slate-700/60 text-xs text-slate-400 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>સ્થાનિક સ્કેનર સેવા: કિઓસ્ક વેબકેમ સક્રિય | TWAIN / SANE ડેસ્ક સ્કેનર રેડી</span>
+            </div>
+            <button type="button" onclick="closeMultiPageScannerModal(); document.getElementById('multiDocFileInput').click();" class="text-blue-400 hover:text-blue-300 font-bold underline">
+              કેમેરા વગર ફાઇલ અપલોડ કરો →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEDICATED INTERACTIVE DOCUMENT PREVIEW MODAL -->
+    <div id="docPreviewModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
+      <div class="relative bg-white rounded-3xl max-w-4xl w-full shadow-2xl border-2 border-slate-300 overflow-hidden transform transition-all animate-in fade-in zoom-in duration-200 flex flex-col max-h-[90vh]">
+        <!-- Gujarat Government Top Bar -->
+        <div class="gov-topbar"></div>
+
+        <!-- Preview Modal Header -->
+        <div class="p-4 sm:p-5 bg-gradient-to-r from-slate-900 to-blue-950 text-white flex items-center justify-between flex-shrink-0">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-xl font-black border border-blue-500/30">
+              📄
+            </div>
+            <div>
+              <h3 id="previewDocModalTitle" class="text-base sm:text-lg font-black line-clamp-1">દસ્તાવેજ પ્રીવ્યૂ</h3>
+              <div class="flex items-center gap-2 text-xs text-slate-300 mt-0.5">
+                <span id="previewDocModalCategory" class="px-2 py-0.5 bg-blue-800 text-blue-200 rounded font-bold">ઓળખનો પુરાવો</span>
+                <span id="previewDocModalSize" class="font-mono text-slate-400">0 KB</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <a id="previewDocDownloadBtn" href="#" download class="px-3.5 py-1.5 bg-blue-700 hover:bg-blue-600 text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1 shadow">
+              <span>📥</span>
+              <span>ડાઉનલોડ</span>
+            </a>
+            <button type="button" onclick="closeDocPreviewModal()" class="text-slate-400 hover:text-white p-2 rounded-xl hover:bg-slate-800 transition-colors" title="બંધ કરો">
+              <span class="text-2xl leading-none">✕</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Preview Viewport -->
+        <div class="flex-grow bg-slate-900 relative overflow-hidden flex items-center justify-center min-h-[350px] p-2">
+          <!-- PDF Iframe Viewport -->
+          <iframe id="previewDocIframe" class="w-full h-[65vh] rounded-xl border border-slate-800 hidden bg-white"></iframe>
+
+          <!-- Image Interactive Viewport with Pan & Zoom -->
+          <div id="previewDocImageBox" class="w-full h-[65vh] flex items-center justify-center overflow-hidden cursor-grab active:cursor-grabbing">
+            <img id="previewDocImg" src="" alt="Document Preview" class="max-h-full max-w-full object-contain transition-transform duration-100 select-none">
+          </div>
+        </div>
+
+        <!-- Preview Modal Footer Controls (Pan/Zoom for Images) -->
+        <div id="previewDocControlsBar" class="p-3 bg-slate-100 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs font-bold flex-shrink-0">
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="zoomInPreviewDoc()" class="px-3 py-1.5 bg-white hover:bg-slate-200 text-slate-800 rounded-lg border border-slate-300 shadow-sm">
+              🔍+ ઝૂમ ઇન
+            </button>
+            <button type="button" onclick="zoomOutPreviewDoc()" class="px-3 py-1.5 bg-white hover:bg-slate-200 text-slate-800 rounded-lg border border-slate-300 shadow-sm">
+              🔍- ઝૂમ આઉટ
+            </button>
+            <button type="button" onclick="rotatePreviewDoc()" class="px-3 py-1.5 bg-white hover:bg-slate-200 text-slate-800 rounded-lg border border-slate-300 shadow-sm">
+              🔁 ૯૦° ફેરવો
+            </button>
+            <button type="button" onclick="resetPreviewDocTransform()" class="px-3 py-1.5 bg-white hover:bg-slate-200 text-slate-800 rounded-lg border border-slate-300 shadow-sm">
+              રીસેટ
+            </button>
+          </div>
+          <div class="text-slate-500 text-[11px]">
+            સુરક્ષિત ગવર્નન્સ વ્યુઅર | ડાઉનલોડ અધિકૃતતા સક્રિય
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- END KIOSK WORKFLOW -->
+  </main>
+
+  <!-- Portal Footer -->
+  <footer class="no-print bg-slate-900 text-slate-400 py-6 border-t border-slate-800 text-center text-xs mt-auto">
+    <div class="max-w-7xl mx-auto px-4">
+      <p class="font-bold text-slate-300 text-sm mb-1">
+        સ્માર્ટ સેવા કેન્દ્ર - તાલુકા સેવા સદન (ગુજરાત રાજ્ય)
+      </p>
+      <p>
+        Digital Gujarat Architecture | Aadhaar Act 2016 Compliant Data Masking & Encryption | GSDC Standard
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/i18n.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/gujarati-keyboard.js"></script>
+  <script src="js/kiosk.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>

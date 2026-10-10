@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>આયુષ્માન ભારત PM-JAY કાર્ડ & દસ્તાવેજ સેવાઓ | સ્માર્ટ સેવા કેન્દ્ર</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏥</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+  <style>
+    .step-active { border-color: #1e3a8a; background-color: #1e3a8a; color: white; }
+    .step-done { border-color: #047857; background-color: #047857; color: white; }
+    .step-pending { border-color: #cbd5e1; background-color: #f8fafc; color: #64748b; }
+    @media print {
+      body * { visibility: hidden; }
+      #printableReceiptModal, #printableReceiptModal * { visibility: visible; }
+      #printableReceiptModal { position: absolute; left: 0; top: 0; width: 100%; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col font-sans select-none">
+
+  <!-- Gujarat Government Tricolor Top Bar -->
+  <div class="gov-topbar"></div>
+
+  <!-- Header -->
+  <header class="bg-white shadow-sm border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-12 h-12 bg-amber-50 rounded-full border-2 border-amber-600 flex items-center justify-center text-amber-900 font-bold shadow-sm">
+          <span class="text-2xl">🏛️</span>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-amber-700 uppercase tracking-wider" data-i18n="govtGujarat">
+            ગુજરાત સરકાર - નાગરિક ડિજિટલ સેવાઓ
+          </div>
+          <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight" data-i18n="portalTitle">
+            સ્માર્ટ સેવા કેન્દ્ર / કિઓસ્ક
+          </h1>
+          <p class="text-xs text-slate-500 hidden sm:block">
+            આયુષ્માન ભારત (PM-JAY / મા અમૃતમ) કાર્ડ સુધારણા & દસ્તાવેજ સહાય કેન્દ્ર
+          </p>
+        </div>
+      </a>
+
+      <!-- Controls -->
+      <div class="flex items-center gap-3">
+        <button onclick="speakInstruction('આયુષ્માન ભારત કાર્ડ સહાય પોર્ટલમાં આપનું સ્વાગત છે. કાર્ડ સુધારણા અથવા સ્થિતિ તપાસવા માટે વિકલ્પ પસંદ કરો.', 'Welcome to Ayushman Bharat Card Assistance Portal. Select an option to update or track.', 'आयुष्मान भारत कार्ड सहायता पोर्टल में आपका स्वागत है।')" 
+                class="px-3 py-2 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-xl text-sm font-bold flex items-center gap-1.5 transition-colors" title="અવાજ સહાય">
+          <span>🔊</span>
+          <span class="hidden sm:inline" data-i18n="voiceHelp">અવાજ સહાય</span>
+        </button>
+
+        <!-- Trilingual Switcher (Gu / Hi / En) -->
+        <button id="btnLangToggle" onclick="toggleLanguage()" 
+                class="px-4 py-2 bg-blue-900 hover:bg-blue-800 text-white rounded-xl text-sm font-bold transition-all shadow-sm flex items-center gap-1">
+          <span>🌐</span>
+          <span>English / हिंदी</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Hub -->
+    <div class="bg-slate-900 text-white px-4 sm:px-6 lg:px-8 py-2.5">
+      <div class="max-w-7xl mx-auto flex items-center justify-between text-xs sm:text-sm font-bold">
+        <div class="flex items-center gap-3 sm:gap-6 overflow-x-auto py-1">
+          <a href="index.html" class="text-slate-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap transition-colors">
+            <span>🖥️</span> <span data-i18n="navKiosk">નાગરિક કિઓસ્ક</span>
+          </a>
+          <a href="ayushman.html" class="text-amber-400 font-black flex items-center gap-1.5 whitespace-nowrap transition-colors border-b-2 border-amber-400 pb-0.5">
+            <span>🏥</span> <span data-i18n="navAyushman">આયુષ્માન PM-JAY સેવાઓ</span>
+          </a>
+          <a href="track.html" class="text-slate-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap transition-colors">
+            <span>🔍</span> <span data-i18n="navTrack">અરજી સ્થિતિ ટ્રેકિંગ</span>
+          </a>
+        </div>
+        <div class="hidden md:flex items-center gap-3">
+          <a href="operator.html" class="bg-amber-600 hover:bg-amber-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 shadow-sm transition-all whitespace-nowrap">
+            <span>🛡️</span> <span data-i18n="navOperator">સરકારી અધિકારી પોર્ટલ</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Advisory / Official Portal Banner -->
+  <div class="bg-gradient-to-r from-emerald-900 via-teal-900 to-emerald-900 text-white py-3 px-4 shadow-inner">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
+      <div class="flex items-center gap-2 text-center md:text-left">
+        <span class="text-xl">⚠️</span>
+        <div>
+          <span class="font-bold text-amber-300">સત્તાવાર પોર્ટલ માર્ગદર્શિકા: </span>
+          <span data-i18n="ayushmanGovtNote">આ પોર્ટલ કિઓસ્ક સહાય પ્રદાન કરે છે. વાસ્તવિક કાર્ડ સુધારો NHA સત્તાવાર મંજૂરી બાદ થાય છે.</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="openOfficialPortalModal()" 
+                class="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-slate-950 font-black rounded-lg text-xs flex items-center gap-1 shadow transition-all whitespace-nowrap">
+          <span>🔗</span> <span data-i18n="officialPortalBtn">સત્તાવાર NHA પોર્ટલ (beneficiary.nha.gov.in) ↗</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Top Dashboard Tabs -->
+    <div class="bg-white p-2 rounded-2xl border-2 border-slate-200 shadow-sm flex flex-wrap gap-2">
+      <button onclick="switchAyushmanTab('services')" id="tabBtnServices" 
+              class="flex-1 min-w-[140px] py-3 px-4 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 bg-blue-900 text-white shadow">
+        <span>📋</span> <span data-i18n="ayuTabServices">સેવા યાદી (All 12 Services)</span>
+      </button>
+      <button onclick="switchAyushmanTab('apply')" id="tabBtnApply" 
+              class="flex-1 min-w-[140px] py-3 px-4 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100">
+        <span>📝</span> <span data-i18n="ayuTabApply">સુધારણા અરજી ફોર્મ (Apply)</span>
+      </button>
+      <button onclick="switchAyushmanTab('track')" id="tabBtnTrack" 
+              class="flex-1 min-w-[140px] py-3 px-4 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100">
+        <span>🔍</span> <span data-i18n="ayuTabTrack">અરજી ટ્રેકિંગ (Track)</span>
+      </button>
+      <button onclick="switchAyushmanTab('official')" id="tabBtnOfficial" 
+              class="flex-1 min-w-[140px] py-3 px-4 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100">
+        <span>🏛️</span> <span data-i18n="ayuTabOfficial">NHA પોર્ટલ સહાય (Official Portal)</span>
+      </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: 12 AYUSHMAN SERVICES CATALOG -->
+    <!-- ===================================================================== -->
+    <section id="sectionServices" class="space-y-6">
+      
+      <!-- Metrics Bar -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-900 flex items-center justify-center text-xl font-black">🏥</div>
+          <div>
+            <div id="statTotalRequests" class="text-xl font-black text-slate-900">--</div>
+            <div class="text-[11px] font-bold text-slate-500">કુલ નોંધાયેલ સહાય વિનંતીઓ</div>
+          </div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center text-xl font-black">✅</div>
+          <div>
+            <div id="statApprovedRequests" class="text-xl font-black text-slate-900">--</div>
+            <div class="text-[11px] font-bold text-slate-500">ચકાસાયેલ / પૂર્ણ વિનંતીઓ</div>
+          </div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center text-xl font-black">⏳</div>
+          <div>
+            <div id="statVerificationRequests" class="text-xl font-black text-slate-900">--</div>
+            <div class="text-[11px] font-bold text-slate-500">દસ્તાવેજ ચકાસણી હેઠળ</div>
+          </div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-900 flex items-center justify-center text-xl font-black">🚀</div>
+          <div>
+            <div id="statForwardedRequests" class="text-xl font-black text-slate-900">--</div>
+            <div class="text-[11px] font-bold text-slate-500">સત્તાવાર NHA પોર્ટલ અગ્રસિત</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services Category Filter -->
+      <div class="flex items-center justify-between flex-wrap gap-3">
+        <h2 class="text-lg sm:text-xl font-black text-slate-900 flex items-center gap-2" data-i18n="ayuServicesHeading">
+          <span>🏥</span> આયુષ્માન ભારત ઉપલબ્ધ સેવાઓ (૧૨ સેવાઓ)
+        </h2>
+        <div class="flex gap-1.5 bg-white p-1 rounded-xl border border-slate-200 text-xs font-bold">
+          <button onclick="filterServiceCatalog('all')" class="catalog-filter-btn px-3 py-1.5 rounded-lg bg-blue-900 text-white">બધી સેવાઓ</button>
+          <button onclick="filterServiceCatalog('correction')" class="catalog-filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100">સુધારણા</button>
+          <button onclick="filterServiceCatalog('ekyc')" class="catalog-filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100">e-KYC & લિંકિંગ</button>
+          <button onclick="filterServiceCatalog('official')" class="catalog-filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100">સત્તાવાર પોર્ટલ</button>
+        </div>
+      </div>
+
+      <!-- Services Cards Grid -->
+      <div id="ayushmanServicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Rendered dynamically by javascript -->
+        <div class="col-span-full py-12 text-center text-slate-400 font-bold">
+          <span class="animate-spin inline-block text-2xl mr-2">🌀</span> સેવાઓ લોડ થઈ રહી છે...
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: MULTI-STEP USER APPLICATION FORM -->
+    <!-- ===================================================================== -->
+    <section id="sectionApply" class="hidden space-y-6">
+      
+      <!-- Stepper Progress Indicator -->
+      <div class="bg-white p-4 rounded-2xl border-2 border-slate-200 shadow-sm">
+        <div class="grid grid-cols-4 gap-2 text-center text-xs font-bold">
+          <div id="stepTab1" class="step-active py-2 px-1 rounded-xl flex items-center justify-center gap-1.5 transition-all">
+            <span>૧</span> <span class="hidden sm:inline" data-i18n="ayuStep1">અરજદાર વિગતો</span>
+          </div>
+          <div id="stepTab2" class="step-pending py-2 px-1 rounded-xl flex items-center justify-center gap-1.5 transition-all">
+            <span>૨</span> <span class="hidden sm:inline" data-i18n="ayuStep2">સુધારણા પસંદગી</span>
+          </div>
+          <div id="stepTab3" class="step-pending py-2 px-1 rounded-xl flex items-center justify-center gap-1.5 transition-all">
+            <span>૩</span> <span class="hidden sm:inline" data-i18n="ayuStep3">દસ્તાવેજ અપલોડ</span>
+          </div>
+          <div id="stepTab4" class="step-pending py-2 px-1 rounded-xl flex items-center justify-center gap-1.5 transition-all">
+            <span>૪</span> <span class="hidden sm:inline" data-i18n="ayuStep4">સમીક્ષા & સબમિટ</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Container Card -->
+      <div class="bg-white rounded-3xl border-2 border-slate-200 shadow-xl overflow-hidden p-6 sm:p-8">
+        
+        <!-- ======================= STEP 1: APPLICANT DETAILS ======================= -->
+        <div id="stepContent1" class="space-y-6">
+          <div class="border-b pb-4">
+            <h3 class="text-xl font-black text-slate-900" data-i18n="ayuStep1Title">૧. અરજદારની મૂળભૂત વિગતો (Applicant Details)</h3>
+            <p class="text-xs text-slate-500 mt-1">આધાર કાર્ડ અથવા રેશનકાર્ડ મુજબ સાચી વિગતો ભરો.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-700 mb-1" data-i18n="ayuApplicantName">
+                દસ્તાવેજ મુજબ પૂરું નામ *
+              </label>
+              <input type="text" id="appApplicantName" required placeholder="દા.ત. રમેશભાઈ પટેલ / Ramesh Patel"
+                     class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-100 font-medium text-sm outline-none">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-700 mb-1" data-i18n="ayuMobile">
+                નોંધાયેલ ૧૦-અંકનો મોબાઈલ નંબર (+91) *
+              </label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center font-bold text-slate-500 text-xs">🇮🇳 +91</span>
+                <input type="tel" id="appMobile" required maxlength="10" placeholder="9825012345"
+                       class="w-full pl-14 pr-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-100 font-bold text-sm outline-none">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-700 mb-1" data-i18n="ayuEmail">
+                ઈમેલ એડ્રેસ (વૈકલ્પિક)
+              </label>
+              <input type="email" id="appEmail" placeholder="example@gmail.com"
+                     class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-100 font-medium text-sm outline-none">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-700 mb-1" data-i18n="ayuDistrict">
+                જિલ્લો *
+              </label>
+              <select id="appDistrict" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-100 font-medium text-sm outline-none bg-white">
+                <option value="અમદાવાદ (Ahmedabad)">અમદાવાદ (Ahmedabad)</option>
+                <option value="ગાંધીનગર (Gandhinagar)">ગાંધીનગર (Gandhinagar)</option>
+                <option value="સુરત (Surat)">સુરત (Surat)</option>
+                <option value="વડોદરા (Vadodara)">વડોદરા (Vadodara)</option>
+                <option value="રાજકોટ (Rajkot)">રાજકોટ (Rajkot)</option>
+                <option value="ભાવનગર (Bhavnagar)">ભાવનગર (Bhavnagar)</option>
+                <option value="મહેસાણા (Mehsana)">મહેસાણા (Mehsana)</option>
+                <option value="આણંદ (Anand)">આણંદ (Anand)</option>
+                <option value="ખેડા (Kheda)">ખેડા (Kheda)</option>
+                <option value="સાબરકાંઠા (Sabarkantha)">સાબરકાંઠા (Sabarkantha)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-700 mb-1" data-i18n="ayuTaluka">
+                તાલુકો / સબ-ડિસ્ટ્રિક્ટ *
+              </label>
+              <input type="text" id="appTaluka" required value="સાણંદ (Sanand)"
+                     class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-100 font-medium text-sm outline-none">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-700 mb-1" data-i18n="ayuVillage">
+                ગામ / શહેર (Village / City) *
+              </label>
+              <input type="text" id="appVillage" required placeholder="દા.ત. સાણંદ શહેર અથવા ગામનું નામ"
+                     class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-100 font-medium text-sm outline-none">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-700 mb-1" data-i18n="ayuPmjayId">
+                હાલનો PM-JAY આયુષ્માન ID (જો હોય તો)
+              </label>
+              <input type="text" id="appPmjayId" placeholder="દા.ત. PMJAY-GUJ-904812"
+                     class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-100 font-bold uppercase text-sm outline-none">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-700 mb-1" data-i18n="ayuAadhaarLast4">
+                આધાર કાર્ડના છેલ્લા ૪-અંક *
+              </label>
+              <input type="text" id="appAadhaarLast4" required maxlength="4" pattern="[0-9]{4}" placeholder="1234"
+                     class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-100 font-bold text-center tracking-widest text-sm outline-none">
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-4 border-t">
+            <button type="button" onclick="goToStep(2)" 
+                    class="px-6 py-3 bg-blue-900 hover:bg-blue-800 text-white rounded-xl text-sm font-black shadow-md flex items-center gap-2">
+              <span>આગળ વધો (Step 2) →</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ======================= STEP 2: SELECT UPDATE TYPE ======================= -->
+        <div id="stepContent2" class="hidden space-y-6">
+          <div class="border-b pb-4">
+            <h3 class="text-xl font-black text-slate-900" data-i18n="ayuStep2Title">૨. જરૂરી સુધારણા પસંદ કરો (Select Updates)</h3>
+            <p class="text-xs text-slate-500 mt-1" data-i18n="ayuSelectCorrectionsNotice">
+              જે વિગતો સુધારવી હોય તે પસંદ કરો (એક અથવા વધુ):
+            </p>
+          </div>
+
+          <!-- Update Type Checkboxes Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            <label class="flex items-center gap-3 p-3.5 bg-slate-50 hover:bg-blue-50 border rounded-2xl cursor-pointer transition-all">
+              <input type="checkbox" id="chkCorrName" onchange="toggleCorrectionField('name')" class="w-5 h-5 rounded text-blue-900 focus:ring-blue-500">
+              <span class="text-xs font-bold text-slate-800" data-i18n="ayuCorrName">👤 નામ સુધારણા</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 bg-slate-50 hover:bg-blue-50 border rounded-2xl cursor-pointer transition-all">
+              <input type="checkbox" id="chkCorrDob" onchange="toggleCorrectionField('dob')" class="w-5 h-5 rounded text-blue-900 focus:ring-blue-500">
+              <span class="text-xs font-bold text-slate-800" data-i18n="ayuCorrDob">📅 જન્મ તારીખ સુધારણા</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 bg-slate-50 hover:bg-blue-50 border rounded-2xl cursor-pointer transition-all">
+              <input type="checkbox" id="chkCorrGender" onchange="toggleCorrectionField('gender')" class="w-5 h-5 rounded text-blue-900 focus:ring-blue-500">
+              <span class="text-xs font-bold text-slate-800" data-i18n="ayuCorrGender">⚧️ જાતિ / લિંગ સુધારણા</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 bg-slate-50 hover:bg-blue-50 border rounded-2xl cursor-pointer transition-all">
+              <input type="checkbox" id="chkCorrAddress" onchange="toggleCorrectionField('address')" class="w-5 h-5 rounded text-blue-900 focus:ring-blue-500">
+              <span class="text-xs font-bold text-slate-800" data-i18n="ayuCorrAddress">🏠 સરનામું / મોબાઈલ અપડેટ</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 bg-slate-50 hover:bg-blue-50 border rounded-2xl cursor-pointer transition-all">
+              <input type="checkbox" id="chkCorrAadhaar" onchange="toggleCorrectionField('aadhaar')" class="w-5 h-5 rounded text-blue-900 focus:ring-blue-500">
+              <span class="text-xs font-bold text-slate-800" data-i18n="ayuCorrAadhaar">🔗 આધાર લિંકિંગ & e-KYC</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 bg-slate-50 hover:bg-blue-50 border rounded-2xl cursor-pointer transition-all">
+              <input type="checkbox" id="chkCorrPhoto" onchange="toggleCorrectionField('photo')" class="w-5 h-5 rounded text-blue-900 focus:ring-blue-500">
+              <span class="text-xs font-bold text-slate-800" data-i18n="ayuCorrPhoto">📸 તાજો ફોટો / પુનઃ e-KYC</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 bg-slate-50 hover:bg-blue-50 border rounded-2xl cursor-pointer transition-all">
+              <input type="checkbox" id="chkCorrFamily" onchange="toggleCorrectionField('family')" class="w-5 h-5 rounded text-blue-900 focus:ring-blue-500">
+              <span class="text-xs font-bold text-slate-800" data-i18n="ayuCorrFamily">👨‍👩‍👧‍👦 કુટુંબના નવા સભ્ય ઉમેરો</span>
+            </label>
+          </div>
+
+          <!-- Dynamic Input Fields based on Checked Items -->
+          <div id="dynamicCorrectionInputsContainer" class="space-y-4 pt-2">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Applicant Declaration -->
+          <div class="p-4 bg-amber-50 border border-amber-200 rounded-2xl flex items-start gap-3">
+            <input type="checkbox" id="appDeclarationCheck" required class="w-5 h-5 mt-0.5 rounded text-amber-700">
+            <label for="appDeclarationCheck" class="text-xs text-amber-950 font-medium leading-relaxed select-none cursor-pointer" data-i18n="ayuConsentText">
+              હું આથી ઘોષણા કરું છું કે આપેલ તમામ વિગતો અને પુરાવા સાચા છે. હું મારા ઓળખ દસ્તાવેજોના પ્રોસેસિંગ માટે સંમતિ આપું છું.
+            </label>
+          </div>
+
+          <div class="flex justify-between pt-4 border-t">
+            <button type="button" onclick="goToStep(1)" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 font-bold rounded-xl text-xs">
+              ← પાછા જાઓ (Step 1)
+            </button>
+            <button type="button" onclick="goToStep(3)" class="px-6 py-3 bg-blue-900 hover:bg-blue-800 text-white rounded-xl text-sm font-black shadow-md">
+              દસ્તાવેજ અપલોડ પર જાઓ (Step 3) →
+            </button>
+          </div>
+        </div>
+
+        <!-- ======================= STEP 3: UPLOAD SUPPORTING DOCUMENTS ======================= -->
+        <div id="stepContent3" class="hidden space-y-6">
+          <div class="border-b pb-4">
+            <h3 class="text-xl font-black text-slate-900" data-i18n="ayuStep3Title">૩. સહાયક દસ્તાવેજો અપલોડ (Upload Proofs)</h3>
+            <p class="text-xs text-slate-500 mt-1" data-i18n="ayuUploadDocNotice">
+              માન્ય ફોર્મેટ: JPG, PNG, PDF (મહત્તમ ૫ MB). અસલ દસ્તાવેજનો સ્પષ્ટ ફોટો અપલોડ કરો.
+            </p>
+          </div>
+
+          <!-- Dynamic Document Slots based on Selected Services -->
+          <div id="requiredDocUploadSlots" class="space-y-4">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Uploaded Files List -->
+          <div id="uploadedFilesListContainer" class="space-y-2">
+            <div class="text-xs font-bold text-slate-700 uppercase tracking-wider">તૈયાર દસ્તાવેજો (Queued for Submission):</div>
+            <div id="queuedDocsBadgeList" class="flex flex-wrap gap-2 text-xs"></div>
+          </div>
+
+          <div class="flex justify-between pt-4 border-t">
+            <button type="button" onclick="goToStep(2)" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 font-bold rounded-xl text-xs">
+              ← પાછા જાઓ (Step 2)
+            </button>
+            <button type="button" onclick="goToStep(4)" class="px-6 py-3 bg-blue-900 hover:bg-blue-800 text-white rounded-xl text-sm font-black shadow-md">
+              સમીક્ષા & સબમિટ (Step 4) →
+            </button>
+          </div>
+        </div>
+
+        <!-- ======================= STEP 4: REVIEW & SUBMIT ======================= -->
+        <div id="stepContent4" class="hidden space-y-6">
+          <div class="border-b pb-4">
+            <h3 class="text-xl font-black text-slate-900" data-i18n="ayuStep4Title">૪. અરજી સમીક્ષા & સબમિશન (Review & Submit)</h3>
+            <p class="text-xs text-slate-500 mt-1">સબમિટ કરતા પહેલાં આપની વિગતો અને સુધારણા ફરી તપાસી લો.</p>
+          </div>
+
+          <!-- Review Summary Box -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 space-y-4 text-xs sm:text-sm">
+            <div class="flex justify-between items-center border-b pb-2">
+              <span class="font-bold text-slate-600">અરજદાર:</span>
+              <span id="revApplicantName" class="font-black text-slate-900">--</span>
+            </div>
+            <div class="flex justify-between items-center border-b pb-2">
+              <span class="font-bold text-slate-600">મોબાઈલ નંબર:</span>
+              <span id="revMobile" class="font-black text-slate-900">--</span>
+            </div>
+            <div class="flex justify-between items-center border-b pb-2">
+              <span class="font-bold text-slate-600">સ્થળ:</span>
+              <span id="revLocation" class="font-black text-slate-900">--</span>
+            </div>
+            <div class="flex justify-between items-center border-b pb-2">
+              <span class="font-bold text-slate-600">આધાર (છેલ્લા ૪ અંક):</span>
+              <span id="revAadhaar" class="font-black text-slate-900">--</span>
+            </div>
+            <div>
+              <div class="font-bold text-slate-600 mb-2">વિનંતી કરેલ સુધારણાઓ:</div>
+              <div id="revCorrectionsList" class="space-y-1.5 pl-3 border-l-2 border-blue-600"></div>
+            </div>
+            <div>
+              <div class="font-bold text-slate-600 mb-2">જોડેલા દસ્તાવેજો:</div>
+              <div id="revDocsList" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+
+          <!-- Statutory Disclaimer Warning -->
+          <div class="p-4 bg-blue-50 border border-blue-200 rounded-2xl text-xs text-blue-950 space-y-1">
+            <div class="font-black flex items-center gap-1.5">
+              <span>🏛️</span> <span>સત્તાવાર અસ્વીકરણ (Statutory Disclaimer):</span>
+            </div>
+            <p>
+              આ અરજી તાલુકા સ્માર્ટ સેવા કેન્દ્ર પર નોંધાયેલી ડિજિટલ સહાય વિનંતી છે. અધિકૃત PM-JAY આયુષ્માન કાર્ડમાં સુધારો રાષ્ટ્રીય આરોગ્ય સત્તામંડળ (NHA) અથવા ગુજરાત રાજ્ય આરોગ્ય એજન્સી દ્વારા અંતિમ મંજૂરી મળ્યા પછી જ માન્ય ગણાશે.
+            </p>
+          </div>
+
+          <div class="flex justify-between pt-4 border-t">
+            <button type="button" onclick="goToStep(3)" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 font-bold rounded-xl text-xs">
+              ← સુધારો કરવા પાછા જાઓ
+            </button>
+            <button type="button" id="btnSubmitApplication" onclick="submitAyushmanForm()" 
+                    class="px-8 py-3.5 bg-emerald-800 hover:bg-emerald-700 active:bg-emerald-900 text-white rounded-2xl font-black text-sm shadow-xl flex items-center gap-2">
+              <span id="btnSubmitSpinner" class="hidden animate-spin">🌀</span>
+              <span id="btnSubmitText" data-i18n="ayuBtnSubmit">સુધારણા અરજી સબમિટ કરો ✓</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: LIVE APPLICATION TRACKING -->
+    <!-- ===================================================================== -->
+    <section id="sectionTrack" class="hidden space-y-6">
+      
+      <!-- Search Card -->
+      <div class="bg-white p-6 sm:p-8 rounded-3xl border-2 border-slate-200 shadow-xl text-center max-w-2xl mx-auto space-y-4">
+        <div class="w-12 h-12 bg-blue-100 text-blue-900 rounded-2xl mx-auto flex items-center justify-center text-2xl font-black">
+          🔍
+        </div>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900" data-i18n="ayuTrackTitle">
+          આયુષ્માન અરજી લાઈવ ટ્રેકિંગ (Live Tracking)
+        </h2>
+        <p class="text-xs text-slate-500">
+          આપની પાવતી પરનો રેફરન્સ નંબર (AYU-GUJ-...) અથવા નોંધાયેલ ૧૦-અંકનો મોબાઈલ દાખલ કરો.
+        </p>
+        <div class="flex gap-2">
+          <input type="text" id="ayuTrackQuery" placeholder="AYU-GUJ-... અથવા 9825012345"
+                 class="flex-grow px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-blue-600 font-bold uppercase text-sm outline-none">
+          <button onclick="trackAyushmanApplication()" 
+                  class="px-6 py-3 bg-blue-900 hover:bg-blue-800 text-white font-black rounded-xl text-xs sm:text-sm shadow-md whitespace-nowrap">
+            <span data-i18n="ayuBtnTrack">સ્થિતિ તપાસો →</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Tracking Results Card -->
+      <div id="ayuTrackingResultCard" class="hidden bg-white p-6 sm:p-8 rounded-3xl border-2 border-slate-200 shadow-xl space-y-6 max-w-3xl mx-auto">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: OFFICIAL NHA BENEFICIARY PORTAL ASSISTANCE WORKFLOW -->
+    <!-- ===================================================================== -->
+    <section id="sectionOfficial" class="hidden space-y-6">
+      <div class="bg-white p-6 sm:p-8 rounded-3xl border-2 border-slate-200 shadow-xl space-y-6">
+        
+        <div class="flex items-center gap-4 border-b pb-4">
+          <div class="w-14 h-14 bg-emerald-100 text-emerald-900 rounded-2xl flex items-center justify-center text-3xl font-black">
+            🏛️
+          </div>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900">
+              રાષ્ટ્રીય આરોગ્ય સત્તામંડળ (NHA) સત્તાવાર પોર્ટલ માર્ગદર્શિકા
+            </h2>
+            <p class="text-xs text-slate-500">
+              National Health Authority PM-JAY Beneficiary Portal Referral Workflow
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm">
+          <div class="p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
+            <h4 class="font-black text-blue-900 text-base flex items-center gap-2">
+              <span>૧.</span> સત્તાવાર પોર્ટલ પર શું ઉપલબ્ધ છે?
+            </h4>
+            <ul class="space-y-2 text-slate-600 list-disc list-inside">
+              <li>ઓનલાઇન આધાર e-KYC ચકાસણી.</li>
+              <li>મંજૂર થયેલ આયુષ્માન કાર્ડનું તાત્કાલિક PDF ડાઉનલોડ.</li>
+              <li>પરિવારના સભ્યોની લિસ્ટિંગ અને પાત્રતા શોધ.</li>
+              <li>હોસ્પિટલ સારવાર ક્લેઈમ અને સરકારી ક્વોટા તપાસ.</li>
+            </ul>
+          </div>
+
+          <div class="p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
+            <h4 class="font-black text-amber-900 text-base flex items-center gap-2">
+              <span>૨.</span> કિઓસ્ક ઓપરેટર કેવી રીતે સહાય કરશે?
+            </h4>
+            <ul class="space-y-2 text-slate-600 list-disc list-inside">
+              <li>નાગરિકના દસ્તાવેજો સ્કેન કરી સ્પષ્ટ ડિજિટલ પુરાવો બનાવવો.</li>
+              <li>નામ કે જન્મ તારીખમાં ભૂલ હોય તો યોગ્ય ગેઝેટ/પ્રમાણપત્ર જોડવું.</li>
+              <li>NHA સિસ્ટમમાં ઓથેન્ટિકેશન માટે લાભાર્થીને માર્ગદર્શન આપવું.</li>
+              <li>કાર્ડ જનરેટ થયા બાદ લેમિનેટેડ પ્રિન્ટ કાઢી આપવી.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Official Portal Direct Link CTA -->
+        <div class="p-6 bg-gradient-to-r from-blue-900 to-indigo-950 text-white rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <div class="text-xs text-amber-400 font-bold uppercase tracking-wider">સત્તાવાર પોર્ટલ લિંક:</div>
+            <div class="text-lg font-black mt-0.5">https://beneficiary.nha.gov.in/</div>
+            <div class="text-xs text-blue-200 mt-1">National Health Authority - Government of India</div>
+          </div>
+          <a href="https://beneficiary.nha.gov.in/" target="_blank" rel="noopener noreferrer" 
+             class="px-6 py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-xs sm:text-sm shadow-lg whitespace-nowrap transition-transform active:scale-95">
+            સત્તાવાર પોર્ટલ ખોલો (Open Portal) ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PRINTABLE ACKNOWLEDGEMENT RECEIPT MODAL -->
+  <div id="printableReceiptModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border-2 border-slate-300 space-y-6 max-h-[90vh] overflow-y-auto">
+      
+      <!-- Receipt Header -->
+      <div class="border-b-2 border-slate-900 pb-4 text-center relative">
+        <div class="text-xs font-bold text-amber-700 uppercase">ગુજરાત સરકાર - આરોગ્ય & પરિવાર કલ્યાણ વિભાગ</div>
+        <h3 class="text-xl font-black text-slate-900">સ્માર્ટ સેવા કેન્દ્ર - આયુષ્માન PM-JAY સહાય પાવતી</h3>
+        <p class="text-xs text-slate-500">તાલુકા સેવા સદન (સાણંદ, અમદાવાદ) - Acknowledgement Slip</p>
+      </div>
+
+      <!-- Reference & QR Area -->
+      <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <div class="text-xs font-bold text-slate-500 uppercase">અરજી રેફરન્સ નંબર (URN):</div>
+          <div id="recRefNo" class="text-xl font-black text-blue-900 tracking-wider">AYU-GUJ-2026-XXXXXX</div>
+          <div id="recDate" class="text-xs text-slate-600 mt-1">તારીખ: --</div>
+        </div>
+        <div class="text-center p-2 bg-white rounded-xl border border-slate-300 shadow-sm">
+          <div class="text-2xl font-mono">⬛⬜⬛ [QR] ⬛⬜⬛</div>
+          <div class="text-[10px] text-slate-400 font-bold uppercase">SSL Verified</div>
+        </div>
+      </div>
+
+      <!-- Summary Details Table -->
+      <table class="w-full text-xs text-slate-800 border-collapse">
+        <tr class="border-b">
+          <td class="py-2 font-bold text-slate-500 w-1/3">અરજદારનું નામ:</td>
+          <td id="recApplicantName" class="py-2 font-black">--</td>
+        </tr>
+        <tr class="border-b">
+          <td class="py-2 font-bold text-slate-500">મોબાઈલ નંબર:</td>
+          <td id="recMobile" class="py-2 font-black">--</td>
+        </tr>
+        <tr class="border-b">
+          <td class="py-2 font-bold text-slate-500">જિલ્લો & તાલુકો:</td>
+          <td id="recLocation" class="py-2 font-black">--</td>
+        </tr>
+        <tr class="border-b">
+          <td class="py-2 font-bold text-slate-500">વિનંતી કરેલ સુધારણા:</td>
+          <td id="recCorrections" class="py-2 font-bold text-blue-900">--</td>
+        </tr>
+        <tr class="border-b">
+          <td class="py-2 font-bold text-slate-500">અપલોડ કરેલ દસ્તાવેજો:</td>
+          <td id="recDocsCount" class="py-2 font-bold">--</td>
+        </tr>
+        <tr>
+          <td class="py-2 font-bold text-slate-500">સરકારી સેવા ફી:</td>
+          <td class="py-2 font-black text-emerald-700">₹ ૦.૦૦ (નિ:શુલ્ક સેવા)</td>
+        </tr>
+      </table>
+
+      <!-- Statutory Disclaimer -->
+      <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-[11px] text-amber-900 leading-snug">
+        <strong>અગત્યની નોંધ:</strong> આ પાવતી માત્ર તાલુકા કિઓસ્ક પર સબમિટ થયેલ સહાય અરજીની સ્વીકૃતિ છે. વાસ્તવિક આયુષ્માન કાર્ડમાં સુધારો રાષ્ટ્રીય આરોગ્ય સત્તામંડળ (NHA) દ્વારા યોગ્ય ચકાસણી બાદ થશે.
+      </div>
+
+      <!-- Modal Actions -->
+      <div class="flex justify-end gap-3 pt-2 no-print">
+        <button onclick="closeReceiptModal()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 rounded-xl text-xs font-bold">
+          બંધ કરો (Close)
+        </button>
+        <button onclick="window.print()" class="px-5 py-2 bg-blue-900 hover:bg-blue-800 text-white rounded-xl text-xs font-bold shadow-md flex items-center gap-1.5">
+          <span>🖨️</span> <span>પ્રિન્ટ પાવતી (Print Slip)</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 space-y-1">
+      <p class="font-bold text-slate-700" data-i18n="footerGov">
+        ગુજરાત સરકાર - આરોગ્ય & પરિવાર કલ્યાણ વિભાગ અને NHA PM-JAY દ્વારા સંચાલિત
+      </p>
+      <p>
+        © 2026 સ્માર્ટ સેવા કેન્દ્ર. સર્વાધિકાર સુરક્ષિત. રાષ્ટ્રીય પોર્ટલ: beneficiary.nha.gov.in
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // State management
+    let ayushmanServices = [];
+    let currentStep = 1;
+    let selectedCorrections = {};
+    let pendingUploadFiles = {};
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadAyushmanServices();
+      loadAyushmanStats();
+    });
+
+    // Tab Switching
+    function switchAyushmanTab(tabId) {
+      const sections = ['services', 'apply', 'track', 'official'];
+      sections.forEach(s => {
+        const secEl = document.getElementById('section' + s.charAt(0).toUpperCase() + s.slice(1));
+        const btnEl = document.getElementById('tabBtn' + s.charAt(0).toUpperCase() + s.slice(1));
+        if (s === tabId) {
+          secEl.classList.remove('hidden');
+          btnEl.className = "flex-1 min-w-[140px] py-3 px-4 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 bg-blue-900 text-white shadow";
+        } else {
+          secEl.classList.add('hidden');
+          btnEl.className = "flex-1 min-w-[140px] py-3 px-4 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100";
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Load Services Catalog
+    async function loadAyushmanServices() {
+      try {
+        const res = await fetch('/backend/api/ayushman.php?action=get-services');
+        const data = await res.json();
+        if (data.success && data.services) {
+          ayushmanServices = data.services;
+          renderServicesGrid(ayushmanServices);
+        }
+      } catch (err) {
+        console.error('Failed to load Ayushman services:', err);
+      }
+    }
+
+    // Load Stats
+    async function loadAyushmanStats() {
+      try {
+        const res = await fetch('/backend/api/ayushman.php?action=stats');
+        const data = await res.json();
+        if (data.success && data.stats) {
+          document.getElementById('statTotalRequests').textContent = data.stats.total_requests;
+          document.getElementById('statApprovedRequests').textContent = data.stats.verified_approved;
+          document.getElementById('statVerificationRequests').textContent = data.stats.in_verification;
+          document.getElementById('statForwardedRequests').textContent = data.stats.official_forwarded;
+        }
+      } catch (err) {
+        console.warn('Stats fetch warning:', err);
+      }
+    }
+
+    // Render Services Grid
+    function renderServicesGrid(list) {
+      const container = document.getElementById('ayushmanServicesGrid');
+      if (!list.length) {
+        container.innerHTML = '<div class="col-span-full py-8 text-center text-slate-500 font-bold">કોઈ સેવા મળી નથી.</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(s => {
+        const title = (currentLang === 'hi') ? s.title_hi : ((currentLang === 'en') ? s.title_en : s.title_gu);
+        const desc = (currentLang === 'hi') ? s.desc_hi : ((currentLang === 'en') ? s.desc_en : s.desc_gu);
+        const badge = (currentLang === 'hi') ? s.badge_hi : ((currentLang === 'en') ? s.badge_en : s.badge_gu);
+
+        const isOfficial = s.service_type === 'official_supported';
+        const badgeColor = isOfficial ? 'bg-emerald-100 text-emerald-900 border-emerald-300' : 'bg-amber-100 text-amber-900 border-amber-300';
+        const badgeIcon = isOfficial ? '🏛️' : '🛡️';
+
+        return `
+          <div class="bg-white rounded-2xl border-2 border-slate-200 p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-black border ${badgeColor}">
+                  <span>${badgeIcon}</span> <span>${badge}</span>
+                </span>
+                <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
+                  નિ:શુલ્ક (Free)
+                </span>
+              </div>
+              <h3 class="text-base font-black text-slate-900 leading-snug">${title}</h3>
+              <p class="text-xs text-slate-500 leading-relaxed">${desc}</p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-[11px] font-bold text-slate-400">સમય: ${s.sla_days ? s.sla_days + ' દિવસ' : 'તાત્કાલિક'}</span>
+              ${isOfficial ? `
+                <a href="${s.official_portal_link}" target="_blank" 
+                   class="px-3.5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1 shadow-sm">
+                  <span>NHA પોર્ટલ</span> <span>↗</span>
+                </a>
+              ` : `
+                <button onclick="startSpecificCorrection('${s.id}')" 
+                        class="px-3.5 py-2 bg-blue-900 hover:bg-blue-800 text-white rounded-xl text-xs font-bold transition-all shadow-sm">
+                  <span>અરજી કરો</span> <span>→</span>
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterServiceCatalog(cat) {
+      document.querySelectorAll('.catalog-filter-btn').forEach(b => {
+        b.className = 'catalog-filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100';
+      });
+      event.target.className = 'catalog-filter-btn px-3 py-1.5 rounded-lg bg-blue-900 text-white';
+
+      if (cat === 'all') {
+        renderServicesGrid(ayushmanServices);
+      } else if (cat === 'official') {
+        renderServicesGrid(ayushmanServices.filter(s => s.service_type === 'official_supported'));
+      } else if (cat === 'ekyc') {
+        renderServicesGrid(ayushmanServices.filter(s => s.category === 'ekyc'));
+      } else if (cat === 'correction') {
+        renderServicesGrid(ayushmanServices.filter(s => s.category === 'correction'));
+      }
+    }
+
+    // Direct pre-select from Catalog card
+    function startSpecificCorrection(serviceId) {
+      switchAyushmanTab('apply');
+      goToStep(2);
+
+      const mapping = {
+        'name_correction': 'chkCorrName',
+        'dob_correction': 'chkCorrDob',
+        'gender_correction': 'chkCorrGender',
+        'address_contact_update': 'chkCorrAddress',
+        'aadhaar_ekyc_link': 'chkCorrAadhaar',
+        'photo_re_ekyc': 'chkCorrPhoto',
+        'add_family_member': 'chkCorrFamily'
+      };
+
+      const chkId = mapping[serviceId];
+      if (chkId && document.getElementById(chkId)) {
+        document.getElementById(chkId).checked = true;
+        const key = chkId.replace('chkCorr', '').toLowerCase();
+        toggleCorrectionField(key);
+      }
+    }
+
+    // Form Stepper Navigation
+    function goToStep(step) {
+      if (step === 2) {
+        const name = document.getElementById('appApplicantName').value.trim();
+        const mob = document.getElementById('appMobile').value.trim();
+        const aadh = document.getElementById('appAadhaarLast4').value.trim();
+
+        if (!name || name.length < 2) {
+          alert('કૃપા કરીને પૂરું નામ દાખલ કરો.');
+          return;
+        }
+        if (!/^[6-9][0-9]{9}$/.test(mob)) {
+          alert('માન્ય ૧૦-અંકનો ભારતીય મોબાઈલ નંબર દાખલ કરો.');
+          return;
+        }
+        if (!/^[0-9]{4}$/.test(aadh)) {
+          alert('આધાર કાર્ડના છેલ્લા ૪-અંક દાખલ કરો.');
+          return;
+        }
+      }
+
+      if (step === 3) {
+        if (!Object.keys(selectedCorrections).length) {
+          alert('ઓછામાં ઓછી એક સુધારણા પસંદ કરો.');
+          return;
+        }
+        if (!document.getElementById('appDeclarationCheck').checked) {
+          alert('કૃપા કરીને સંમતિ અને ઘોષણા સ્વીકારો.');
+          return;
+        }
+        buildRequiredDocumentSlots();
+      }
+
+      if (step === 4) {
+        buildReviewSummary();
+      }
+
+      currentStep = step;
+      for (let i = 1; i <= 4; i++) {
+        const tabEl = document.getElementById('stepTab' + i);
+        const contentEl = document.getElementById('stepContent' + i);
+        if (i === step) {
+          tabEl.className = 'step-active py-2 px-1 rounded-xl flex items-center justify-center gap-1.5 transition-all';
+          contentEl.classList.remove('hidden');
+        } else if (i < step) {
+          tabEl.className = 'step-done py-2 px-1 rounded-xl flex items-center justify-center gap-1.5 transition-all';
+          contentEl.classList.add('hidden');
+        } else {
+          tabEl.className = 'step-pending py-2 px-1 rounded-xl flex items-center justify-center gap-1.5 transition-all';
+          contentEl.classList.add('hidden');
+        }
+      }
+      window.scrollTo({ top: 120, behavior: 'smooth' });
+    }
+
+    // Dynamic Correction Input Fields
+    function toggleCorrectionField(type) {
+      const chkId = 'chkCorr' + type.charAt(0).toUpperCase() + type.slice(1);
+      const isChecked = document.getElementById(chkId).checked;
+      const container = document.getElementById('dynamicCorrectionInputsContainer');
+
+      if (isChecked) {
+        selectedCorrections[type] = {
+          type: type,
+          current: '',
+          requested: '',
+          reason: 'સ્પેલિંગ અથવા સરકારી દસ્તાવેજ મુજબ સુધારો',
+          doc: 'આધાર કાર્ડ'
+        };
+      } else {
+        delete selectedCorrections[type];
+      }
+      renderDynamicCorrectionFields();
+    }
+
+    function renderDynamicCorrectionFields() {
+      const container = document.getElementById('dynamicCorrectionInputsContainer');
+      const types = Object.keys(selectedCorrections);
+
+      if (!types.length) {
+        container.innerHTML = '';
+        return;
+      }
+
+      const labels = {
+        name: { title: '👤 નામ સુધારણા વિગતો', currLbl: 'હાલનું નામ (આયુષ્માન કાર્ડ મુજબ)', reqLbl: 'સુધારેલ સાચું નામ (દસ્તાવેજ મુજબ)' },
+        dob: { title: '📅 જન્મ તારીખ સુધારણા વિગતો', currLbl: 'હાલની જન્મ તારીખ', reqLbl: 'સાચી જન્મ તારીખ (DD/MM/YYYY)' },
+        gender: { title: '⚧️ જાતિ / લિંગ સુધારણા', currLbl: 'હાલની જાતિ', reqLbl: 'સુધારેલ જાતિ (પુરૂષ / સ્ત્રી / અન્ય)' },
+        address: { title: '🏠 સરનામું / મોબાઈલ વિગતો', currLbl: 'હાલનું સરનામું', reqLbl: 'નવું પૂર્ણ સરનામું' },
+        aadhaar: { title: '🔗 આધાર e-KYC લિંકિંગ', currLbl: 'લિંક સ્થિતિ', reqLbl: 'આધાર સાથે લિંક કરવા વિનંતી' },
+        photo: { title: '📸 તાજો ફોટો અપડેટ', currLbl: 'જૂનો ફોટો', reqLbl: 'નવો સ્પષ્ટ પાસપોર્ટ સાઇઝ ફોટો' },
+        family: { title: '👨‍👩‍👧‍👦 નવા કુટુંબ સભ્યની વિગત', currLbl: 'સભ્યનો પ્રકાર', reqLbl: 'સભ્યનું પૂરું નામ, ઉંમર અને સંબંધ' }
+      };
+
+      container.innerHTML = types.map(t => {
+        const info = labels[t] || { title: t, currLbl: 'હાલની વિગત', reqLbl: 'નવી વિગત' };
+        return `
+          <div class="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-3">
+            <div class="font-black text-xs text-blue-900 uppercase">${info.title}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">${info.currLbl}</label>
+                <input type="text" oninput="updateCorrectionVal('${t}', 'current', this.value)" placeholder="હાલની વિગત"
+                       class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium bg-white">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">${info.reqLbl} *</label>
+                <input type="text" required oninput="updateCorrectionVal('${t}', 'requested', this.value)" placeholder="સુધારેલ સાચી વિગત"
+                       class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium bg-white">
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">સુધારણાનું કારણ</label>
+                <input type="text" oninput="updateCorrectionVal('${t}', 'reason', this.value)" value="દસ્તાવેજ મુજબ સુધારો"
+                       class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium bg-white">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">પુરાવાનો પ્રકાર</label>
+                <select onchange="updateCorrectionVal('${t}', 'doc', this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium bg-white">
+                  <option value="આધાર કાર્ડ">આધાર કાર્ડ (Aadhaar Card)</option>
+                  <option value="રેશન કાર્ડ">રેશન કાર્ડ (Ration Card)</option>
+                  <option value="જન્મ પ્રમાણપત્ર">જન્મ પ્રમાણપત્ર (Birth Certificate)</option>
+                  <option value="ચૂંટણી કાર્ડ">ચૂંટણી ઓળખકાર્ડ (Voter ID)</option>
+                  <option value="લગ્ન પ્રમાણપત્ર">લગ્ન પ્રમાણપત્ર (Marriage Cert)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateCorrectionVal(type, field, val) {
+      if (selectedCorrections[type]) {
+        selectedCorrections[type][field] = val;
+      }
+    }
+
+    // Step 3: Build Required Document Slots
+    function buildRequiredDocumentSlots() {
+      const container = document.getElementById('requiredDocUploadSlots');
+      const types = Object.keys(selectedCorrections);
+
+      // Determine required document types based on selected corrections
+      const docSlots = [
+        { type: 'aadhaar', title: 'આધાર કાર્ડ (Aadhaar Proof) *', mandatory: true },
+        { type: 'existing_card', title: 'હાલનું આયુષ્માન કાર્ડ (Current Ayushman Card)', mandatory: false }
+      ];
+
+      if (types.includes('dob') || types.includes('family')) {
+        docSlots.push({ type: 'birth_cert', title: 'જન્મ પ્રમાણપત્ર / જન્મ તારીખ પુરાવો *', mandatory: true });
+      }
+      if (types.includes('address')) {
+        docSlots.push({ type: 'address_proof', title: 'સરનામાનો પુરાવો (લાઈટબિલ / રેશનકાર્ડ) *', mandatory: true });
+      }
+      if (types.includes('family')) {
+        docSlots.push({ type: 'relationship_proof', title: 'સંબંધનો પુરાવો (રેશનકાર્ડ / મેરેજ સર્ટિ.) *', mandatory: true });
+      }
+
+      container.innerHTML = docSlots.map(s => {
+        return `
+          <div class="p-4 bg-slate-50 border border-slate-200 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div>
+              <div class="font-bold text-xs text-slate-800">${s.title}</div>
+              <div class="text-[11px] text-slate-400">JPG, PNG અથવા PDF (મહત્તમ ૫ MB)</div>
+            </div>
+            <div class="flex items-center gap-2 w-full sm:w-auto">
+              <input type="file" id="fileInput_${s.type}" accept=".jpg,.jpeg,.png,.pdf" 
+                     onchange="queueDocumentFile('${s.type}', '${s.title}', this)"
+                     class="text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blue-900 file:text-white hover:file:bg-blue-800 cursor-pointer">
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function queueDocumentFile(type, title, input) {
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        if (file.size > 5 * 1024 * 1024) {
+          alert('ફાઇલ ૫ MB કરતાં મોટી છે.');
+          input.value = '';
+          return;
+        }
+        pendingUploadFiles[type] = {
+          file: file,
+          title: title,
+          type: type
+        };
+        renderQueuedDocBadges();
+      }
+    }
+
+    function renderQueuedDocBadges() {
+      const container = document.getElementById('queuedDocsBadgeList');
+      const keys = Object.keys(pendingUploadFiles);
+      if (!keys.length) {
+        container.innerHTML = '<span class="text-slate-400">કોઈ દસ્તાવેજ પસંદ કરેલ નથી.</span>';
+        return;
+      }
+      container.innerHTML = keys.map(k => {
+        const f = pendingUploadFiles[k];
+        return `
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl font-bold">
+            <span>📄 ${f.title} (${Math.round(f.file.size / 1024)} KB)</span>
+            <button onclick="removeQueuedDoc('${k}')" class="text-red-500 hover:text-red-700 ml-1 font-black">✕</button>
+          </span>
+        `;
+      }).join('');
+    }
+
+    function removeQueuedDoc(key) {
+      delete pendingUploadFiles[key];
+      const input = document.getElementById('fileInput_' + key);
+      if (input) input.value = '';
+      renderQueuedDocBadges();
+    }
+
+    // Step 4: Review Summary
+    function buildReviewSummary() {
+      document.getElementById('revApplicantName').textContent = document.getElementById('appApplicantName').value.trim();
+      document.getElementById('revMobile').textContent = document.getElementById('appMobile').value.trim();
+      document.getElementById('revLocation').textContent = document.getElementById('appVillage').value + ', ' + document.getElementById('appTaluka').value + ', ' + document.getElementById('appDistrict').value;
+      document.getElementById('revAadhaar').textContent = 'XXXX-XXXX-' + document.getElementById('appAadhaarLast4').value.trim();
+
+      const corrList = document.getElementById('revCorrectionsList');
+      const types = Object.keys(selectedCorrections);
+      corrList.innerHTML = types.map(t => {
+        const c = selectedCorrections[t];
+        return `<div>• <strong>${t.toUpperCase()}:</strong> ${c.requested || 'વિગત સુધારો'} (પુરાવો: ${c.doc})</div>`;
+      }).join('');
+
+      const docsList = document.getElementById('revDocsList');
+      const docKeys = Object.keys(pendingUploadFiles);
+      if (!docKeys.length) {
+        docsList.innerHTML = '<span class="text-amber-700 font-bold">⚠️ કોઈ દસ્તાવેજ જોડ્યો નથી.</span>';
+      } else {
+        docsList.innerHTML = docKeys.map(k => `<span class="px-2.5 py-1 bg-blue-100 text-blue-900 rounded-lg font-bold">📄 ${pendingUploadFiles[k].title}</span>`).join('');
+      }
+    }
+
+    // Submit Application to Backend
+    async function submitAyushmanForm() {
+      const btn = document.getElementById('btnSubmitApplication');
+      const spinner = document.getElementById('btnSubmitSpinner');
+      const text = document.getElementById('btnSubmitText');
+
+      btn.disabled = true;
+      spinner.classList.remove('hidden');
+      text.textContent = 'અરજી સબમિટ થઈ રહી છે...';
+
+      try {
+        const correctionsArray = Object.keys(selectedCorrections).map(k => {
+          const item = selectedCorrections[k];
+          return {
+            correction_type: item.type,
+            current_value: item.current,
+            requested_value: item.requested,
+            reason: item.reason,
+            supporting_doc_type: item.doc
+          };
+        });
+
+        const formData = new FormData();
+        formData.append('applicant_name', document.getElementById('appApplicantName').value.trim());
+        formData.append('mobile', document.getElementById('appMobile').value.trim());
+        formData.append('email', document.getElementById('appEmail').value.trim());
+        formData.append('district', document.getElementById('appDistrict').value);
+        formData.append('taluka', document.getElementById('appTaluka').value);
+        formData.append('village_city', document.getElementById('appVillage').value.trim());
+        formData.append('existing_pmjay_id', document.getElementById('appPmjayId').value.trim());
+        formData.append('aadhaar_last4', document.getElementById('appAadhaarLast4').value.trim());
+        formData.append('declaration_accepted', '1');
+        formData.append('preferred_lang', currentLang);
+        formData.append('corrections', JSON.stringify(correctionsArray));
+
+        // 1. Submit Application Data
+        const res = await fetch('/backend/api/ayushman.php?action=submit-application', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json();
+
+        if (!data.success) {
+          alert('અરજી સબમિટ કરવામાં ક્ષતિ: ' + (data.error || 'Unknown error'));
+          btn.disabled = false;
+          spinner.classList.add('hidden');
+          text.textContent = t('ayuBtnSubmit');
+          return;
+        }
+
+        const refNo = data.ref_no;
+
+        // 2. Upload Queued Documents
+        const docKeys = Object.keys(pendingUploadFiles);
+        for (const k of docKeys) {
+          const item = pendingUploadFiles[k];
+          const docForm = new FormData();
+          docForm.append('ref_no', refNo);
+          docForm.append('doc_type', item.type);
+          docForm.append('doc_title', item.title);
+          docForm.append('document_file', item.file);
+
+          await fetch('/backend/api/ayushman.php?action=upload-document', {
+            method: 'POST',
+            body: docForm
+          });
+        }
+
+        // 3. Show Acknowledgement Receipt Modal
+        showReceiptModal({
+          ref_no: refNo,
+          applicant_name: document.getElementById('appApplicantName').value.trim(),
+          mobile: document.getElementById('appMobile').value.trim(),
+          location: document.getElementById('appVillage').value + ', ' + document.getElementById('appTaluka').value,
+          corrections: Object.keys(selectedCorrections).join(', '),
+          docs_count: docKeys.length,
+          date: data.submission_date
+        });
+
+      } catch (err) {
+        alert('સર્વર ક્ષતિ આવી. કૃપા કરીને ફરી પ્રયાસ કરો.');
+      } finally {
+        btn.disabled = false;
+        spinner.classList.add('hidden');
+        text.textContent = t('ayuBtnSubmit');
+      }
+    }
+
+    // Receipt Modal Actions
+    function showReceiptModal(details) {
+      document.getElementById('recRefNo').textContent = details.ref_no;
+      document.getElementById('recDate').textContent = 'તારીખ: ' + details.date;
+      document.getElementById('recApplicantName').textContent = details.applicant_name;
+      document.getElementById('recMobile').textContent = details.mobile;
+      document.getElementById('recLocation').textContent = details.location;
+      document.getElementById('recCorrections').textContent = details.corrections;
+      document.getElementById('recDocsCount').textContent = details.docs_count + ' દસ્તાવેજો જોડાયા';
+
+      document.getElementById('printableReceiptModal').classList.remove('hidden');
+    }
+
+    function closeReceiptModal() {
+      document.getElementById('printableReceiptModal').classList.add('hidden');
+      switchAyushmanTab('track');
+      document.getElementById('ayuTrackQuery').value = document.getElementById('recRefNo').textContent;
+      trackAyushmanApplication();
+    }
+
+    // Track Application
+    async function trackAyushmanApplication() {
+      const q = document.getElementById('ayuTrackQuery').value.trim();
+      const resContainer = document.getElementById('ayuTrackingResultCard');
+
+      if (!q) {
+        alert('કૃપા કરીને રેફરન્સ નંબર અથવા મોબાઈલ દાખલ કરો.');
+        return;
+      }
+
+      resContainer.classList.remove('hidden');
+      resContainer.innerHTML = '<div class="py-8 text-center text-slate-400 font-bold"><span class="animate-spin inline-block text-xl mr-2">🌀</span> ટ્રેકિંગ વિગતો લોડ થઈ રહી છે...</div>';
+
+      try {
+        const res = await fetch('/backend/api/ayushman.php?action=track&query=' + encodeURIComponent(q));
+        const data = await res.json();
+
+        if (!data.success || !data.application) {
+          resContainer.innerHTML = `
+            <div class="py-8 text-center space-y-2">
+              <div class="text-3xl">⚠️</div>
+              <div class="text-sm font-bold text-red-600">${data.error || 'અરજી મળી નથી.'}</div>
+            </div>
+          `;
+          return;
+        }
+
+        const app = data.application;
+        const statusColors = {
+          'submitted': 'bg-blue-100 text-blue-900 border-blue-300',
+          'awaiting_doc_verification': 'bg-amber-100 text-amber-900 border-amber-300',
+          'additional_docs_required': 'bg-rose-100 text-rose-900 border-rose-300',
+          'under_operator_review': 'bg-indigo-100 text-indigo-900 border-indigo-300',
+          'forwarded_to_authorized_channel': 'bg-purple-100 text-purple-900 border-purple-300',
+          'pending_official_approval': 'bg-yellow-100 text-yellow-900 border-yellow-300',
+          'approved': 'bg-emerald-100 text-emerald-900 border-emerald-300',
+          'rejected': 'bg-red-100 text-red-900 border-red-300',
+          'closed': 'bg-slate-100 text-slate-900 border-slate-300'
+        };
+
+        const badgeColor = statusColors[app.status] || 'bg-slate-100 text-slate-800';
+
+        resContainer.innerHTML = `
+          <div class="border-b pb-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-xs text-slate-400 font-bold uppercase">અરજી URN:</div>
+              <div class="text-xl font-black text-blue-900">${app.ref_no}</div>
+              <div class="text-xs text-slate-500 mt-0.5">સબમિશન: ${app.submission_date}</div>
+            </div>
+            <div class="px-4 py-2 rounded-2xl border ${badgeColor} font-black text-xs uppercase">
+              ${app.status.replace(/_/g, ' ')}
+            </div>
+          </div>
+
+          <!-- Applicant Mini Card -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <div><span class="text-slate-400">અરજદાર:</span> <div class="font-bold text-slate-900">${app.applicant_name}</div></div>
+            <div><span class="text-slate-400">મોબાઈલ:</span> <div class="font-bold text-slate-900">${app.mobile_masked}</div></div>
+            <div><span class="text-slate-400">સ્થળ:</span> <div class="font-bold text-slate-900">${app.taluka}, ${app.district}</div></div>
+            <div><span class="text-slate-400">આધાર:</span> <div class="font-bold text-slate-900">${app.aadhaar_masked}</div></div>
+            <div><span class="text-slate-400">PM-JAY ID:</span> <div class="font-bold text-slate-900">${app.existing_pmjay_id}</div></div>
+            <div><span class="text-slate-400">સત્તાવાર પોર્ટલ લિંક:</span> <div class="font-bold text-emerald-700">${app.official_ref_no || 'ચકાસણી હેઠળ'}</div></div>
+          </div>
+
+          <!-- Next Steps Advisory -->
+          <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-xs space-y-1">
+            <div class="font-black text-emerald-950 flex items-center gap-1.5">
+              <span>👉</span> <span>આગામી પગલું (Next Step):</span>
+            </div>
+            <p class="text-emerald-900 font-medium">${app.next_steps[currentLang] || app.next_steps.gu}</p>
+          </div>
+
+          <!-- Chronological History Timeline -->
+          <div class="space-y-3">
+            <h4 class="font-black text-slate-900 text-sm">પ્રગતિ ટાઈમલાઈન (Timeline):</h4>
+            <div class="space-y-2 border-l-2 border-blue-800 pl-4 text-xs">
+              ${app.history.map(h => `
+                <div class="relative">
+                  <div class="absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full bg-blue-800"></div>
+                  <div class="font-bold text-slate-900">${h.to_status.replace(/_/g, ' ').toUpperCase()}</div>
+                  <div class="text-slate-500">${h.remarks || ''}</div>
+                  <div class="text-[10px] text-slate-400">${h.created_at} ${h.operator_name ? '• ' + h.operator_name : ''}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+      } catch (err) {
+        resContainer.innerHTML = '<div class="py-8 text-center text-red-600 font-bold">ટ્રેકિંગ ડેટા મેળવવામાં ક્ષતિ આવી.</div>';
+      }
+    }
+
+    function openOfficialPortalModal() {
+      switchAyushmanTab('official');
+    }
+  </script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>

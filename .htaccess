@@ -1,0 +1,22 @@
+# Smart Seva Kiosk / Portal Root .htaccess
+# Hardened Apache Security Configuration
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set Permissions-Policy "geolocation=(), camera=(self), microphone=()"
+</IfModule>
+
+# Block access to hidden files (.env, .git)
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Block direct access to database, sqlite, logs, and SQL files
+<FilesMatch "\.(db|sqlite|sqlite3|log|sql)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>

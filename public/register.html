@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>નાગરિક નોંધણી | સ્માર્ટ સેવા કેન્દ્ર (ગુજરાત સરકાર)</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏛️</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col font-sans select-none">
+
+  <!-- Gujarat Government Tricolor Top Bar -->
+  <div class="gov-topbar"></div>
+
+  <!-- Header -->
+  <header class="bg-white shadow-sm border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-12 h-12 bg-amber-50 rounded-full border-2 border-amber-600 flex items-center justify-center text-amber-900 font-bold shadow-sm">
+          <span class="text-2xl">🏛️</span>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-amber-700 uppercase tracking-wider" data-i18n="govtGujarat">
+            ગુજરાત સરકાર - નાગરિક ડિજિટલ સેવાઓ
+          </div>
+          <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight" data-i18n="portalTitle">
+            સ્માર્ટ સેવા કેન્દ્ર / કિઓસ્ક
+          </h1>
+          <p class="text-xs text-slate-500 hidden sm:block" data-i18n="portalSubtitle">
+            તાલુકા સેવા સદન - મહેસૂલ & નાગરિક સેવા પોર્ટલ
+          </p>
+        </div>
+      </a>
+
+      <!-- Controls -->
+      <div class="flex items-center gap-3">
+        <button id="btnLangToggle" onclick="toggleLanguage()" 
+                class="px-4 py-2 bg-blue-900 hover:bg-blue-800 text-white rounded-xl text-sm font-bold transition-all shadow-sm flex items-center gap-1">
+          <span>🌐</span>
+          <span>English</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Hub -->
+    <div class="bg-slate-900 text-white px-4 sm:px-6 lg:px-8 py-2.5">
+      <div class="max-w-7xl mx-auto flex items-center justify-between text-sm font-bold">
+        <div class="flex items-center gap-4 sm:gap-6">
+          <a href="index.html" class="text-slate-300 hover:text-white flex items-center gap-1.5 transition-colors">
+            <span>🖥️</span> <span data-i18n="navKiosk">નાગરિક કિઓસ્ક</span>
+          </a>
+          <a href="track.html" class="text-slate-300 hover:text-white flex items-center gap-1.5 transition-colors">
+            <span>🔍</span> <span data-i18n="navTrack">અરજી સ્થિતિ</span>
+          </a>
+        </div>
+        <div class="text-amber-400 font-bold text-xs sm:text-sm flex items-center gap-1">
+          <span>🔒</span> <span>સુરક્ષિત નાગરિક નોંધણી (SSL 256-Bit)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Register Container -->
+  <main class="flex-grow flex items-center justify-center p-4 py-8 sm:py-12">
+    <div class="max-w-lg w-full">
+      <!-- Card Container -->
+      <div class="bg-white rounded-3xl shadow-xl border-2 border-slate-200 overflow-hidden">
+        
+        <!-- Header Banner -->
+        <div class="bg-gradient-to-r from-blue-900 via-indigo-900 to-blue-900 text-white p-6 sm:p-8 text-center relative">
+          <div class="w-14 h-14 bg-amber-500 text-slate-950 rounded-2xl mx-auto flex items-center justify-center text-3xl font-black shadow-lg mb-3 border-2 border-amber-300">
+            📝
+          </div>
+          <h2 class="text-2xl font-black tracking-tight" data-i18n="registerHeader">
+            નવું નાગરિક ખાતું બનાવો
+          </h2>
+          <p class="text-blue-200 text-xs sm:text-sm mt-1" data-i18n="registerSubheader">
+            ગુજરાત સરકારની તમામ ડીજીટલ સેવાઓ સરળતાથી મેળવો
+          </p>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- Alert Box -->
+          <div id="registerAlert" class="hidden p-3.5 rounded-xl text-sm font-bold border transition-all"></div>
+
+          <!-- Google Quick Registration -->
+          <div>
+            <button type="button" onclick="initiateGoogleLogin()" 
+                    class="w-full py-3 px-4 border-2 border-slate-300 hover:border-slate-400 bg-white hover:bg-slate-50 text-slate-700 font-bold rounded-2xl text-sm transition-all flex items-center justify-center gap-3 shadow-sm active:scale-[0.99]">
+              <svg class="w-5 h-5" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+              </svg>
+              <span data-i18n="googleSignUp">Google સાથે એકાઉન્ટ બનાવો</span>
+            </button>
+            <div class="relative flex items-center justify-center my-4">
+              <div class="border-t border-slate-200 w-full"></div>
+              <span class="bg-white px-3 text-xs text-slate-400 font-bold uppercase tracking-wider" data-i18n="orDivider">અથવા</span>
+              <div class="border-t border-slate-200 w-full"></div>
+            </div>
+          </div>
+
+          <!-- Registration Form -->
+          <form id="registerForm" onsubmit="handleRegistrationSubmit(event)" class="space-y-5">
+            
+            <!-- Full Name -->
+            <div>
+              <label for="regFullName" class="block text-xs font-bold uppercase text-slate-700 tracking-wider mb-1.5" data-i18n="labelFullName">
+                પૂરું નામ (આધાર કાર્ડ મુજબ) *
+              </label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none text-base">👤</span>
+                <input type="text" id="regFullName" name="full_name" required minlength="3" maxlength="100"
+                       placeholder="દા.ત. રમેશભાઈ પટેલ / Ramesh Patel"
+                       class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-100 font-medium text-slate-900 placeholder:text-slate-400 transition-all text-sm outline-none">
+              </div>
+            </div>
+
+            <!-- Email Address -->
+            <div>
+              <label for="regEmail" class="block text-xs font-bold uppercase text-slate-700 tracking-wider mb-1.5" data-i18n="labelEmail">
+                ઈમેલ એડ્રેસ *
+              </label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none text-base">📧</span>
+                <input type="email" id="regEmail" name="email" required
+                       placeholder="example@gmail.com"
+                       class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-100 font-medium text-slate-900 placeholder:text-slate-400 transition-all text-sm outline-none">
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1" data-i18n="regEmailHint">ચકાસણી અને પાસવર્ડ રીસેટ માટે ઉપયોગ થશે.</p>
+            </div>
+
+            <!-- Mobile Number with India (+91) -->
+            <div>
+              <label for="regMobile" class="block text-xs font-bold uppercase text-slate-700 tracking-wider mb-1.5" data-i18n="labelMobile">
+                મોબાઈલ નંબર (ભારત +91) *
+              </label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center font-bold text-slate-600 pointer-events-none text-sm">
+                  🇮🇳 +91
+                </span>
+                <input type="tel" id="regMobile" name="mobile" required maxlength="10" pattern="[6-9][0-9]{9}"
+                       placeholder="9876543210"
+                       oninput="handleMobileInput(this)"
+                       class="w-full pl-16 pr-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-100 font-bold tracking-wider text-slate-900 placeholder:text-slate-400 transition-all text-sm outline-none">
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div>
+              <label for="regPassword" class="block text-xs font-bold uppercase text-slate-700 tracking-wider mb-1.5" data-i18n="labelPassword">
+                પાસવર્ડ *
+              </label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none text-base">🔑</span>
+                <input type="password" id="regPassword" name="password" required minlength="8"
+                       placeholder="••••••••"
+                       oninput="onPasswordInput(this.value)"
+                       class="w-full pl-10 pr-12 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-100 font-medium text-slate-900 placeholder:text-slate-400 transition-all text-sm outline-none">
+                <button type="button" onclick="togglePasswordVisibility('regPassword', this)" 
+                        class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 text-lg transition-colors"
+                        title="Show/Hide Password">
+                  👁️
+                </button>
+              </div>
+
+              <!-- Password Strength Meter -->
+              <div class="mt-2 space-y-1">
+                <div class="flex justify-between items-center text-xs">
+                  <span class="text-slate-500 font-semibold" data-i18n="pwdStrength">પાસવર્ડ મજબૂતી:</span>
+                  <span id="regPwdStrengthLabel" class="font-bold text-slate-400">-</span>
+                </div>
+                <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                  <div id="regPwdStrengthBar" class="h-2 rounded-full w-0 transition-all duration-300 bg-slate-200"></div>
+                </div>
+                <p class="text-[11px] text-slate-500" data-i18n="pwdRequirements">ઓછામાં ઓછા ૮ અક્ષર, જેમાં મોટો અક્ષર, સંખ્યા અને વિશિષ્ટ ચિહ્ન સામેલ હોવા જોઈએ.</p>
+              </div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div>
+              <label for="regConfirmPassword" class="block text-xs font-bold uppercase text-slate-700 tracking-wider mb-1.5" data-i18n="labelConfirmPassword">
+                કન્ફર્મ પાસવર્ડ *
+              </label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none text-base">🛡️</span>
+                <input type="password" id="regConfirmPassword" name="confirm_password" required minlength="8"
+                       placeholder="••••••••"
+                       oninput="checkPasswordMatch()"
+                       class="w-full pl-10 pr-12 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-4 focus:ring-blue-100 font-medium text-slate-900 placeholder:text-slate-400 transition-all text-sm outline-none">
+                <button type="button" onclick="togglePasswordVisibility('regConfirmPassword', this)" 
+                        class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 text-lg transition-colors"
+                        title="Show/Hide Password">
+                  👁️
+                </button>
+              </div>
+              <p id="passwordMatchMsg" class="hidden text-[11px] font-bold mt-1"></p>
+            </div>
+
+            <!-- Terms & Privacy Acceptance -->
+            <div class="flex items-start gap-2.5 pt-1">
+              <input type="checkbox" id="regTerms" name="terms_accepted" required
+                     class="w-4 h-4 mt-0.5 rounded border-slate-300 text-blue-800 focus:ring-blue-500 cursor-pointer">
+              <label for="regTerms" class="text-xs text-slate-600 leading-snug cursor-pointer select-none">
+                <span data-i18n="termsAgree">હું ગુજરાત સરકારના સ્માર્ટ સેવા પોર્ટલના </span>
+                <a href="#termsModal" onclick="openTermsModal(event)" class="text-blue-700 hover:underline font-bold" data-i18n="termsLink">નિયમો અને શરતો</a>
+                <span data-i18n="termsAnd"> તેમજ </span>
+                <a href="#termsModal" onclick="openTermsModal(event)" class="text-blue-700 hover:underline font-bold" data-i18n="privacyLink">ગોપનીયતા નીતિ</a>
+                <span data-i18n="termsAccept"> સ્વીકારું છું.</span>
+              </label>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" id="btnSubmitRegister" 
+                    class="w-full py-3.5 px-4 bg-gradient-to-r from-blue-900 to-indigo-900 hover:from-blue-800 hover:to-indigo-800 active:from-blue-950 active:to-indigo-950 text-white rounded-2xl font-black text-sm transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2">
+              <span id="btnRegisterSpinner" class="hidden animate-spin">🌀</span>
+              <span id="btnRegisterText" data-i18n="btnRegister">ખાતું બનાવો (Create Account)</span>
+            </button>
+          </form>
+
+          <!-- Back to Login Navigation -->
+          <div class="pt-4 border-t border-slate-200 text-center text-xs font-semibold text-slate-600">
+            <span data-i18n="alreadyHaveAccount">પહેલેથી જ ખાતું છે?</span>
+            <a href="login.html" class="ml-1 text-blue-800 hover:text-blue-950 font-bold hover:underline" data-i18n="linkLoginNow">
+              અહીં લૉગિન કરો →
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Terms Modal -->
+  <div id="termsModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4 max-h-[80vh] flex flex-col">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 class="font-black text-slate-900 text-lg">🏛️ નિયમો & શરતો (Terms of Service)</h3>
+        <button onclick="closeTermsModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">✕</button>
+      </div>
+      <div class="text-xs text-slate-600 space-y-3 overflow-y-auto pr-2 flex-grow">
+        <p>૧. આ પોર્ટલનો ઉપયોગ ગુજરાત સરકારની અધિકૃત મહેસૂલ અને નાગરિક સેવાઓ માટે જ કરી શકાશે.</p>
+        <p>૨. નાગરિક દ્વારા આપવામાં આવતી તમામ વિગતો અને દસ્તાવેજો સત્ય અને સાચા હોવા અનિવાર્ય છે. ખોટી માહિતી આપવી કાયદેસર ગુનો છે.</p>
+        <p>૩. આપનો રજિસ્ટર્ડ મોબાઈલ નંબર અને ઈમેલ સરકાર દ્વારા મોકલાતા OTP અને સ્ટેટ્સ અપડેટ્સ માટે ઉપયોગમાં લેવામાં આવશે.</p>
+        <p>૪. આપના પાસવર્ડ અને એકાઉન્ટની સુરક્ષા રાખવાની જવાબદારી આપની રહેશે.</p>
+      </div>
+      <button onclick="closeTermsModal()" class="w-full py-2.5 bg-blue-900 text-white rounded-xl font-bold text-xs hover:bg-blue-800">
+        સમજાયું (Close)
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 space-y-1">
+      <p class="font-bold text-slate-700" data-i18n="footerGov">
+        ગુજરાત સરકાર - મહેસૂલ વિભાગ અને સાયન્સ & ટેકનોલોજી વિભાગ દ્વારા સંચાલિત
+      </p>
+      <p data-i18n="footerRights">
+        © 2026 સ્માર્ટ સેવા કેન્દ્ર. સર્વાધિકાર સુરક્ષિત.
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    let otpCountdownTimer = null;
+    let isMobileVerified = false;
+
+    function handleMobileInput(input) {
+      input.value = input.value.replace(/[^0-9]/g, '').slice(0, 10);
+    }
+
+    function onPasswordInput(val) {
+      updatePasswordStrengthMeter(val, 'regPwdStrengthBar', 'regPwdStrengthLabel');
+      checkPasswordMatch();
+    }
+
+    function checkPasswordMatch() {
+      const pwd = document.getElementById('regPassword').value;
+      const confirmPwd = document.getElementById('regConfirmPassword').value;
+      const msgEl = document.getElementById('passwordMatchMsg');
+
+      if (!confirmPwd) {
+        msgEl.classList.add('hidden');
+        return;
+      }
+
+      msgEl.classList.remove('hidden');
+      if (pwd === confirmPwd) {
+        msgEl.textContent = '✓ પાસવર્ડ મેળ ખાય છે (Passwords match)';
+        msgEl.className = 'text-[11px] font-bold mt-1 text-emerald-600';
+      } else {
+        msgEl.textContent = '✗ પાસવર્ડ મેળ ખાતા નથી (Passwords do not match)';
+        msgEl.className = 'text-[11px] font-bold mt-1 text-red-600';
+      }
+    }
+
+    function showRegisterAlert(message, type = 'error') {
+      const alertEl = document.getElementById('registerAlert');
+      alertEl.classList.remove('hidden', 'bg-red-50', 'text-red-800', 'border-red-200', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+      
+      if (type === 'success') {
+        alertEl.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+        alertEl.innerHTML = `✅ ${message}`;
+      } else {
+        alertEl.classList.add('bg-red-50', 'text-red-800', 'border-red-200');
+        alertEl.innerHTML = `⚠️ ${message}`;
+      }
+      alertEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // Form Submission
+    async function handleRegistrationSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('registerForm');
+      const submitBtn = document.getElementById('btnSubmitRegister');
+      const spinnerText = document.getElementById('btnRegisterSpinner');
+      const btnText = document.getElementById('btnRegisterText');
+
+      const pwd = document.getElementById('regPassword').value;
+      const confirmPwd = document.getElementById('regConfirmPassword').value;
+
+      if (pwd !== confirmPwd) {
+        showRegisterAlert('પાસવર્ડ અને કન્ફર્મ પાસવર્ડ મેળ ખાતા નથી.');
+        return;
+      }
+
+      if (pwd.length < 8) {
+        showRegisterAlert('પાસવર્ડ ઓછામાં ઓછા ૮ અક્ષરનો હોવો જોઈએ.');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      spinnerText.classList.remove('hidden');
+      btnText.textContent = 'ખાતું તૈયાર થઈ રહ્યું છે...';
+
+      try {
+        const formData = new FormData(form);
+        const res = await fetch('/backend/api/auth.php?action=register', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          showRegisterAlert(data.message || 'ખાતું સફળતાપૂર્વક બન્યું! લૉગિન થઈ રહ્યું છે...', 'success');
+          setTimeout(() => {
+            window.location.href = data.redirect || 'index.html';
+          }, 1200);
+        } else {
+          showRegisterAlert(data.error || 'નોંધણી નિષ્ફળ રહી. કૃપા કરીને વિગતો તપાસો.');
+          submitBtn.disabled = false;
+          spinnerText.classList.add('hidden');
+          btnText.textContent = t('btnRegister');
+        }
+      } catch (err) {
+        showRegisterAlert('સર્વર સાથે કનેક્ટ થવામાં નિષ્ફળતા. કૃપા કરીને પુનઃ પ્રયાસ કરો.');
+        submitBtn.disabled = false;
+        spinnerText.classList.add('hidden');
+        btnText.textContent = t('btnRegister');
+      }
+    }
+
+    function openTermsModal(e) {
+      e.preventDefault();
+      document.getElementById('termsModal').classList.remove('hidden');
+    }
+
+    function closeTermsModal() {
+      document.getElementById('termsModal').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>

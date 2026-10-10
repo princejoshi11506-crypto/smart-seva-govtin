@@ -1,0 +1,10 @@
+{
+    "timestamp": "2026-10-10 11:38:06",
+    "to": "citizen.1791625085@testcitizen.gov.in",
+    "recipient_name": "Test Citizen",
+    "subject": "પાસવર્ડ રીસેટ વિનંતી | Password Reset Request - Smart Seva Portal",
+    "meta": {
+        "type": "password_reset",
+        "link": "7475f72c255522cae50dd202197feb1bf315a762f9eb240ac8790904053f25ca"
+    }
+}

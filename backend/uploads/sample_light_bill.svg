@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="100%" height="100%">
+  <rect width="600" height="450" rx="10" fill="#ffffff" stroke="#047857" stroke-width="3"/>
+  <rect x="0" y="0" width="600" height="65" fill="#047857"/>
+  <text x="300" y="32" font-family="'Noto Sans Gujarati', Arial" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">ઉત્તર ગુજરાત વીજ કંપની લિમિટેડ (UGVCL)</text>
+  <text x="300" y="52" font-family="Arial" font-size="12" fill="#a7f3d0" text-anchor="middle">ELECTRICITY CONSUMPTION BILL - વીજળી વપરાશ બિલ</text>
+
+  <!-- Details table -->
+  <rect x="30" y="85" width="540" height="90" fill="#f0fdf4" stroke="#86efac" rx="6"/>
+  <text x="45" y="110" font-family="'Noto Sans Gujarati', Arial" font-size="13" font-weight="bold" fill="#065f46">ગ્રાહક નંબર (Consumer No): 10928 34918</text>
+  <text x="350" y="110" font-family="Arial" font-size="13" fill="#065f46">Bill Date: 12-09-2026</text>
+  <text x="45" y="135" font-family="'Noto Sans Gujarati', Arial" font-size="13" font-weight="bold" fill="#1e293b">નામ: ગીતાબેન અરવિંદભાઈ સોલંકી</text>
+  <text x="45" y="158" font-family="'Noto Sans Gujarati', Arial" font-size="13" fill="#334155">સરનામું: બી-૧૪, શ્રીનાથજી સોસાયટી, સાણંદ, જિલ્લો: અમદાવાદ - 382110</text>
+
+  <!-- Breakdown -->
+  <rect x="30" y="190" width="540" height="150" fill="#f8fafc" stroke="#cbd5e1" rx="6"/>
+  <line x1="30" y1="225" x2="570" y2="225" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="50" y="212" font-family="'Noto Sans Gujarati', Arial" font-size="12" font-weight="bold" fill="#475569">વિગત (Details)</text>
+  <text x="250" y="212" font-family="Arial" font-size="12" font-weight="bold" fill="#475569">Units</text>
+  <text x="480" y="212" font-family="Arial" font-size="12" font-weight="bold" fill="#475569">રકમ (Amount ₹)</text>
+
+  <text x="50" y="250" font-family="'Noto Sans Gujarati', Arial" font-size="12" fill="#1e293b">ઘરેલું વપરાશ (Domestic Tariff RGPR)</text>
+  <text x="250" y="250" font-family="Arial" font-size="12" fill="#1e293b">184 kWh</text>
+  <text x="480" y="250" font-family="Arial" font-size="12" font-weight="bold" fill="#1e293b">₹ 1,120.00</text>
+
+  <text x="50" y="280" font-family="'Noto Sans Gujarati', Arial" font-size="12" fill="#1e293b">ઇંધણ સરચાર્જ (FPPPA Charge)</text>
+  <text x="250" y="280" font-family="Arial" font-size="12" fill="#1e293b">-</text>
+  <text x="480" y="280" font-family="Arial" font-size="12" fill="#1e293b">₹ 420.50</text>
+
+  <text x="50" y="315" font-family="'Noto Sans Gujarati', Arial" font-size="14" font-weight="bold" fill="#047857">કુલ ચૂકવવાપાત્ર રકમ (Total Payable):</text>
+  <text x="480" y="315" font-family="Arial" font-size="16" font-weight="bold" fill="#047857">₹ 1,540.00</text>
+
+  <!-- Stamp -->
+  <circle cx="480" cy="385" r="35" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="480" y="380" font-family="Arial" font-size="10" font-weight="bold" fill="#2563eb" text-anchor="middle">PAID ONLINE</text>
+  <text x="480" y="395" font-family="Arial" font-size="9" fill="#2563eb" text-anchor="middle">UGVCL RECEIPT</text>
+</svg>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>સત્તાવાર સ્વીકૃતિ પાવતી | તાલુકા સેવા સદન</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    @media print {
+      body { margin: 0; padding: 0; background: white; }
+      .no-print { display: none !important; }
+      .page-container { border: none !important; box-shadow: none !important; width: 100% !important; margin: 0 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 p-4 sm:p-8 flex flex-col items-center min-h-screen">
+
+  <!-- Print Controls Toolbar -->
+  <div class="no-print max-w-3xl w-full mb-6 flex items-center justify-between bg-white p-4 rounded-xl border border-slate-300 shadow-sm">
+    <a href="index.html" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-sm font-bold">
+      ← કિઓસ્ક પર પાછા જાઓ
+    </a>
+    <div class="flex gap-3">
+      <button onclick="window.print()" class="px-6 py-2 bg-blue-800 hover:bg-blue-700 text-white rounded-lg text-sm font-bold shadow flex items-center gap-2">
+        <span>🖨️</span>
+        <span>પ્રિન્ટ કરો (Print Slip)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- A4 OFFICIAL RECEIPT CONTAINER -->
+  <div class="page-container max-w-3xl w-full bg-white p-8 sm:p-12 border-2 border-slate-300 shadow-xl rounded-xl space-y-6 text-slate-900">
+    
+    <!-- Official Header with Emblem & Government Details -->
+    <div class="border-b-2 border-slate-900 pb-4 text-center relative">
+      <div class="flex items-center justify-between">
+        <div class="text-left">
+          <div class="text-xs font-bold text-slate-600">ગુજરાત સરકાર</div>
+          <div class="text-sm font-black text-slate-900">મહેસૂલ વિભાગ</div>
+        </div>
+        <div class="w-16 h-16 bg-slate-100 border border-slate-400 rounded-full flex items-center justify-center text-3xl font-bold">
+          🏛️
+        </div>
+        <div class="text-right">
+          <div class="text-xs font-bold text-slate-600">GOVERNMENT OF GUJARAT</div>
+          <div class="text-sm font-black text-slate-900">REVENUE DEPARTMENT</div>
+        </div>
+      </div>
+      <h1 class="text-xl sm:text-2xl font-black text-slate-950 mt-3">
+        તાલુકા સેવા સદન (જન સેવા કેન્દ્ર)
+      </h1>
+      <h2 class="text-sm sm:text-base font-bold text-slate-700">
+        ડિજિટલ નાગરિક સેવા સ્વીકૃતિ પાવતી (ACKNOWLEDGEMENT RECEIPT)
+      </h2>
+    </div>
+
+    <!-- Token & URN Banner Strip -->
+    <div class="flex items-center justify-between bg-slate-50 p-4 border border-slate-300 rounded-lg">
+      <div>
+        <div class="text-xs text-slate-500 font-bold uppercase">અરજી સંદર્ભ ક્રમાંક (URN)</div>
+        <div id="recUrn" class="text-xl sm:text-2xl font-mono font-black text-blue-900">GUJ-TSS-2026-894102</div>
+      </div>
+      <div class="text-right">
+        <div class="text-xs text-slate-500 font-bold uppercase">દૈનિક ટોકન નં.</div>
+        <div id="recToken" class="text-2xl font-black text-emerald-800">T-042</div>
+      </div>
+    </div>
+
+    <!-- Citizen & Service Data Table -->
+    <table class="w-full text-sm border-collapse border border-slate-300">
+      <tbody>
+        <tr class="border-b border-slate-300">
+          <td class="w-1/3 p-2.5 font-bold bg-slate-50 border-r border-slate-300">અરજદારનું પૂરું નામ</td>
+          <td id="recCitizenName" class="p-2.5 font-semibold">-</td>
+        </tr>
+        <tr class="border-b border-slate-300">
+          <td class="p-2.5 font-bold bg-slate-50 border-r border-slate-300">સેવાનું નામ (Service)</td>
+          <td id="recService" class="p-2.5 font-semibold text-blue-900">-</td>
+        </tr>
+        <tr class="border-b border-slate-300">
+          <td class="p-2.5 font-bold bg-slate-50 border-r border-slate-300">મોબાઈલ નંબર</td>
+          <td id="recMobile" class="p-2.5 font-semibold">-</td>
+        </tr>
+        <tr class="border-b border-slate-300">
+          <td class="p-2.5 font-bold bg-slate-50 border-r border-slate-300">આધાર નંબર (Masked)</td>
+          <td id="recAadhaar" class="p-2.5 font-mono font-bold">-</td>
+        </tr>
+        <tr class="border-b border-slate-300">
+          <td class="p-2.5 font-bold bg-slate-50 border-r border-slate-300">કચેરી / કેન્દ્રનું નામ</td>
+          <td id="recOffice" class="p-2.5 font-semibold">-</td>
+        </tr>
+        <tr class="border-b border-slate-300">
+          <td class="p-2.5 font-bold bg-slate-50 border-r border-slate-300">અરજી તારીખ & સમય</td>
+          <td id="recSubmittedAt" class="p-2.5 font-semibold">-</td>
+        </tr>
+        <tr class="border-b border-slate-300">
+          <td class="p-2.5 font-bold bg-slate-50 border-r border-slate-300">અપેક્ષિત નિકાલ તારીખ (SLA)</td>
+          <td id="recEstDate" class="p-2.5 font-bold text-emerald-800">-</td>
+        </tr>
+        <tr>
+          <td class="p-2.5 font-bold bg-slate-50 border-r border-slate-300">સરકારી સેવા ફી (Fee)</td>
+          <td id="recFee" class="p-2.5 font-bold text-slate-900">-</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Barcode & QR Code & Seal -->
+    <div class="flex items-center justify-between pt-4 border-t border-slate-300">
+      <div class="text-center">
+        <canvas id="qrCodeCanvas" width="130" height="130" class="border border-slate-300 p-1 mx-auto"></canvas>
+        <div class="text-[10px] text-slate-500 mt-1">ઓનલાઇન ટ્રેકિંગ QR કોડ</div>
+      </div>
+
+      <div class="text-center">
+        <!-- Official Round Stamp -->
+        <div class="w-28 h-28 border-2 border-dashed border-blue-900 rounded-full flex flex-col items-center justify-center p-2 text-blue-900 font-bold text-xs rotate-[-6deg] opacity-85">
+          <span class="text-[9px]">ગુજરાત સરકાર</span>
+          <span class="text-[10px] uppercase font-black">તાલુકા સેવા સદન</span>
+          <span class="text-[8px]">જન સેવા કેન્દ્ર સિક્કો</span>
+          <span class="text-[8px] mt-1">સાણંદ (અમદાવાદ)</span>
+        </div>
+      </div>
+
+      <div class="text-right text-xs">
+        <div class="h-12 flex items-end justify-end italic text-slate-500">
+          (ડિજિટલી પ્રમાણિત સ્લિપ)
+        </div>
+        <div class="font-bold border-t border-slate-400 pt-1">
+          ઓપરેટર / વહીવટી અધિકારી
+        </div>
+        <div class="text-[10px] text-slate-500">કાઉન્ટર સુપરવાઈઝર</div>
+      </div>
+    </div>
+
+    <!-- Official Citizen Instructions -->
+    <div class="bg-amber-50 p-4 rounded-lg border border-amber-200 text-xs text-amber-950 space-y-1">
+      <p class="font-bold">અગત્યની સૂચનાઓ:</p>
+      <p>૧. આ પાવતી સાચવી રાખવી. મૂળ દસ્તાવેજોની ચકાસણી માટે કાઉન્ટર પર બોલાવવામાં આવે ત્યારે આ પાવતી દર્શાવવી.</p>
+      <p>૨. આપની અરજીની સ્થિતિ https://digitalgujarat.gov.in અથવા પોર્ટલ પર આપેલા ટ્રેકિંગ પેજ પર જાણી શકાશે.</p>
+      <p>૩. આધાર સુધારણા પ્રક્રિયા ૨૪ થી ૭૨ કલાકમાં પૂર્ણ થશે અને આપના મોબાઈલ પર કન્ફર્મેશન SMS પ્રાપ્ત થશે.</p>
+    </div>
+
+  </div>
+
+  <script>
+    // Fetch and populate receipt data from URL or API
+    document.addEventListener('DOMContentLoaded', async () => {
+      const params = new URLSearchParams(window.location.search);
+      const urn = params.get('urn') || 'GUJ-TSS-2026-894102';
+
+      try {
+        const res = await fetch(`/backend/api/track.php?urn=${encodeURIComponent(urn)}`);
+        const data = await res.json();
+        if (data.success && data.applications && data.applications.length > 0) {
+          const app = data.applications[0];
+          document.getElementById('recUrn').textContent = app.urn;
+          document.getElementById('recToken').textContent = app.token_no;
+          document.getElementById('recCitizenName').textContent = `${app.citizen_name_gu} (${app.citizen_name_en})`;
+          document.getElementById('recService').textContent = app.service_title_gu;
+          document.getElementById('recMobile').textContent = app.mobile;
+          document.getElementById('recAadhaar').textContent = app.masked_aadhaar;
+          document.getElementById('recOffice').textContent = app.taluka_office;
+          document.getElementById('recSubmittedAt').textContent = app.submission_date;
+          document.getElementById('recFee').textContent = '₹ 50.00 (ચૂકવેલ)';
+          document.getElementById('recEstDate').textContent = app.decision_date || '૨ કામકાજના દિવસ';
+
+          drawSimpleQr(app.urn);
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    });
+
+    function drawSimpleQr(text) {
+      const canvas = document.getElementById('qrCodeCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, 130, 130);
+      ctx.fillStyle = '#0f172a';
+
+      // Corner finders
+      ctx.fillRect(8, 8, 30, 30);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(13, 13, 20, 20);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(17, 17, 12, 12);
+
+      ctx.fillRect(92, 8, 30, 30);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(97, 13, 20, 20);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(101, 17, 12, 12);
+
+      ctx.fillRect(8, 92, 30, 30);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(13, 97, 20, 20);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(17, 101, 12, 12);
+
+      for (let x = 10; x < 120; x += 6) {
+        for (let y = 10; y < 120; y += 6) {
+          if ((x < 42 && y < 42) || (x > 88 && y < 42) || (x < 42 && y > 88)) continue;
+          if (Math.sin(x * 5 + y * 9 + text.length) > 0.1) {
+            ctx.fillRect(x, y, 4, 4);
+          }
+        }
+      }
+    }
+  </script>
+</body>
+</html>
